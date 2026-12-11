@@ -2,28 +2,47 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Impressum · Ralf Kurtsiefer Creative Tools</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impressum – Ralf Kurtsiefer Creative Tools</title>
 <style>
-:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0,#44351f,#101722 55%,#080d14);color:#e9dfcc;font:16px/1.65 Georgia,'Times New Roman',serif}main{max-width:760px;margin:6vh auto;padding:32px clamp(20px,5vw,56px);background:#111a24ed;border:1px solid #9a7a43;border-radius:12px;box-shadow:0 16px 70px #0008}h1{font-size:clamp(28px,5vw,43px);margin:8px 0;color:#e9c88d}h2{font-size:21px;color:#e9c88d;margin:26px 0 8px}p{margin:9px 0}a{color:#efc985}a:focus-visible{outline:2px solid #fff}nav{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-family:Arial,sans-serif;font-size:14px}.warning{border:1px solid #d5a35b;background:#382718;padding:14px 18px;border-radius:8px;margin:24px 0}.pending{color:#ffdc91;font-weight:bold}footer{margin-top:30px;border-top:1px solid #4f4635;padding-top:15px;font-family:Arial,sans-serif;font-size:13px;color:#b6b9bc}
+:root{color-scheme:dark;--gold:#e9c995;--ink:#f7ecdb}
+*{box-sizing:border-box}
+html{min-height:100%;background:#030408}
+body{margin:0;color:var(--ink);font:16px/1.5 Georgia,"Times New Roman",serif}
+a{color:#f6d395}
+a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.main{min-height:100vh;display:grid;place-items:center;padding:clamp(12px,2vw,30px)}
+.frame{width:min(100%,1500px);position:relative;aspect-ratio:2048 / 1143;background:#080b0f url("impressum-hintergrund.webp") center center / 100% 100% no-repeat;border:1px solid #2e3138;box-shadow:0 20px 70px #000b}
+.inside{position:absolute;inset:0;display:grid;grid-template-rows:auto 1fr auto;padding:clamp(24px,4vw,70px) clamp(36px,6.6vw,116px) clamp(32px,5.4vw,100px)}
+.top{text-align:center}
+.eyebrow{text-transform:uppercase;letter-spacing:.3em;font:600 clamp(10px,1vw,15px) Arial,sans-serif;color:#f1d8ae;text-shadow:0 3px 14px #000}
+h1{font-size:clamp(29px,4.7vw,68px);font-weight:500;line-height:1.04;margin:7px 0 0;color:#ffefcf;text-shadow:0 3px 6px #000,0 0 25px #000}
+.bottom{display:grid;grid-template-columns:1fr 1fr;gap:clamp(15px,4vw,82px);align-items:end}
+.panel{min-width:0;background:linear-gradient(145deg,rgba(5,9,16,.91),rgba(7,11,19,.84));border:1px solid rgba(224,187,120,.65);border-radius:8px;padding:clamp(12px,1.9vw,28px);box-shadow:0 4px 24px #000d,inset 0 0 28px #0008;backdrop-filter:blur(7px)}
+.panel h2{color:var(--gold);font:700 clamp(14px,1.35vw,22px) Arial,sans-serif;letter-spacing:.02em;margin:0 0 9px}
+.panel p{font-size:clamp(13px,1.25vw,19px);margin:0;line-height:1.6;text-shadow:0 1px 5px #000}
+.panel a{overflow-wrap:anywhere}
+.foot{max-width:1500px;margin:0 auto 24px;padding:0 20px;display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap;font:13px/1.5 Arial,sans-serif;color:#d4c2a7}
+.foot nav{display:flex;gap:20px;flex-wrap:wrap}
+.notice{max-width:1500px;margin:0 auto 12px;padding:10px 20px;border-left:3px solid #d5ab73;color:#e5d6bd;background:#131820;font:13px/1.6 Arial,sans-serif}
+@media(max-width:850px){.main{padding:10px}.frame{aspect-ratio:auto;min-height:100vh;background-size:cover;background-position:center}.inside{position:relative;min-height:100vh;padding:54px 25px 48px;grid-template-rows:auto minmax(170px,1fr) auto}.bottom{gap:12px}.panel p{font-size:14px}.panel h2{font-size:16px}}
+@media(max-width:620px){.frame{background-position:center}.inside{padding:36px 16px 38px;grid-template-rows:auto minmax(210px,1fr) auto}.bottom{grid-template-columns:1fr}.panel{padding:18px}.panel p{font-size:16px}.top h1{font-size:42px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
 </head>
-<body><main>
-<nav><a href="index.html">← Zur Startseite</a><a href="musik-tools.html">Musik-Tools</a></nav>
-<h1>Impressum</h1>
-<p>Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG).</p>
-<section class="warning" role="note"><strong>Hinweis: Angaben noch unvollständig.</strong><p>Die postalische Anschrift und die E-Mail-Adresse sind eingetragen. Ein weiterer geeigneter schneller Kontaktweg und gegebenenfalls zusätzliche Pflichtangaben müssen noch geprüft werden. Eine Telefonnummer wird nicht veröffentlicht.</p></section>
-<h2>Anbieter und Verantwortlicher</h2>
-<p><strong>Ralf Kurtsiefer</strong><br>
-Ralf Kurtsiefer Creative Tools<br>
-<span class="pending">Am Pferdsbach 6</span><br>
-<span class="pending">53797 Lohmar</span><br>
-Deutschland</p>
-<h2>Kontakt</h2>
-<p>E-Mail: <span class="pending"><a href="mailto:Kurtsiefer69@googlemail.com">Kurtsiefer69@googlemail.com</a></span></p>
-
-<h2>Weitere Pflichtangaben</h2>
-<p>Falls einschlägig, sind hier weitere gesetzlich erforderliche Angaben zu ergänzen, etwa eine Umsatzsteuer-Identifikationsnummer oder besondere berufsrechtliche Informationen.</p>
-<footer>Ralf Kurtsiefer · Creative Tools</footer>
-</main></body></html>
+<body>
+<main class="main">
+<section class="frame" aria-label="Impressum vor einem verzierten Fantasy-Bilderrahmen mit Konzertflügel">
+<div class="inside">
+<header class="top"><div class="eyebrow">Ralf Kurtsiefer Creative Tools</div><h1>Impressum</h1></header>
+<div></div>
+<div class="bottom">
+<section class="panel"><h2>Angaben zum Anbieter</h2><p><strong>Ralf Kurtsiefer</strong><br>Ralf Kurtsiefer Creative Tools<br>Am Pferdsbach 6<br>53797 Lohmar<br>Deutschland</p></section>
+<section class="panel"><h2>Kontakt</h2><p>E-Mail:<br><a href="mailto:Kurtsiefer69@googlemail.com">Kurtsiefer69@googlemail.com</a></p><p style="margin-top:12px">Angaben gemäß § 5 DDG.</p></section>
+</div>
+</div>
+</section>
+</main>
+<div class="notice">Hinweis: Ein gegebenenfalls erforderlicher weiterer schneller Kontaktweg und sonstige auf den Betreiber zutreffende Pflichtangaben sind noch zu prüfen. Es wird keine Telefonnummer veröffentlicht.</div>
+<footer class="foot"><span>© Ralf Kurtsiefer · Creative Tools</span><nav><a href="index.html">Zur Startseite</a><a href="musik-tools.html">Musik-Tools</a></nav></footer>
+</body></html>
