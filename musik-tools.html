@@ -32,7 +32,7 @@ a{-webkit-tap-highlight-color:transparent}
 .slot .tool-link{display:flex;align-items:center;justify-content:center;text-decoration:none;min-height:clamp(25px,2.15vw,42px);width:87%;max-width:240px;padding:5px 9px;border:1px solid #af8852;border-radius:4px;background:linear-gradient(#765530,#4b301a);color:#f6e7c4;font-weight:700;font-size:clamp(10px,.7vw,16px);box-shadow:0 2px 8px #0006}
 .slot .tool-link:hover,.slot .tool-link:focus-visible{background:linear-gradient(#926836,#674422);outline:2px solid #bd8c50;outline-offset:2px}
 .mobile{display:none}
-@media(max-width:900px){
+@media(max-width:900px), (max-height:420px){
 .wrapper{display:block}
 .scene{display:none}
 .mobile{display:block;min-height:100vh;padding:20px 16px 40px;background:linear-gradient(#19222b,#0b1017)}
@@ -52,10 +52,11 @@ a{-webkit-tap-highlight-color:transparent}
 
 
 /* Plug Ins im unteren linken Pergamentfeld */
-.slot.plugins{justify-content:center;padding:.2% .35%;gap:clamp(3px,.32vw,7px)}
-.slot.plugins h2{font-size:clamp(13px,1.18vw,24px)}
-.plugin-links{display:flex;flex-direction:column;align-items:center;width:100%;gap:clamp(4px,.4vw,8px)}
-.slot.plugins .tool-link{width:94%;max-width:none;padding:4px 3px;min-height:clamp(23px,1.82vw,37px);font-size:clamp(9px,.67vw,15px);line-height:1.13}
+.slot.plugins{justify-content:center;padding:.2% .35%;gap:clamp(3px,min(.36vw,.64vh),7px)}
+.slot.plugins h2{font-size:clamp(12px,min(1.18vw,2.1vh),24px)}
+.plugin-links{display:flex;flex-direction:column;align-items:center;width:100%;gap:clamp(3px,min(.32vw,.57vh),6px)}
+.slot.plugins .tool-link{width:94%;max-width:none;padding:2px 3px;min-height:clamp(16px,min(1.95vw,3.48vh),37px);font-size:clamp(10px,min(.89vw,1.59vh),16px);line-height:1.1}
+.slot.plugins .reverse-reverb,.mobile .mobile-plugins .reverse-reverb{border-color:#d3ac69;box-shadow:inset 0 0 0 1px #e6bf7733,0 2px 6px #0005}
 .mobile .mobile-plugins .mobile-plugin-links{display:flex;flex-direction:column;align-items:stretch;gap:10px}
 .mobile .mobile-plugins .mobile-plugin-links a{display:flex;width:100%;font-size:15px}
 
@@ -85,6 +86,7 @@ a{-webkit-tap-highlight-color:transparent}
     <section class="slot bottom-left plugins" aria-label="Plug Ins">
       <h2>Plug Ins</h2>
       <div class="plugin-links">
+        <a class="tool-link reverse-reverb" href="https://orkpack-my.sharepoint.com/:u:/r/personal/orkpack_orkpack_onmicrosoft_com/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Forkpack%5Forkpack%5Fonmicrosoft%5Fcom%2FDocuments%2FRalf%20Kurtsiefer%20%E2%80%93%20Downloads%2FRK%20Reverse%20Reverb%2Evst3%2Ezip&amp;parent=%2Fpersonal%2Forkpack%5Forkpack%5Fonmicrosoft%5Fcom%2FDocuments%2FRalf%20Kurtsiefer%20%E2%80%93%20Downloads&amp;share=cQq8cz%2DyjL5wTb%5F0RsT8ZYdoEgUDyWg3F8Od2%2DfJQhha7%5FDWCw" target="_blank" rel="noopener noreferrer" aria-label="RK Reverse Reverb – VST3 für Windows (ZIP)" title="VST3 für Windows (ZIP)">RK Reverse Reverb</a>
         <a class="tool-link" href="https://orkpack-my.sharepoint.com/:u:/g/personal/orkpack_orkpack_onmicrosoft_com/IQBriGwzzdr_SpXDeZ9bKQd5ASpKF3aCvAp5Hpnc_S6cIg8?e=uYGc6c" target="_blank" rel="noopener noreferrer">IR Hall Plugin</a>
         <a class="tool-link" href="https://orkpack-my.sharepoint.com/:u:/g/personal/orkpack_orkpack_onmicrosoft_com/IQCLSQCN07WaQK4SeMwFqARDAbfNjVwQyba2uGH3klgtdLs?e=kT1DI8" target="_blank" rel="noopener noreferrer">Volume mit Mid Side</a>
       </div>
@@ -115,6 +117,7 @@ a{-webkit-tap-highlight-color:transparent}
     <article class="mobile-plugins" style="margin-top:16px">
       <h2>Plug Ins</h2>
       <div class="mobile-plugin-links">
+        <a class="reverse-reverb" href="https://orkpack-my.sharepoint.com/:u:/r/personal/orkpack_orkpack_onmicrosoft_com/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Forkpack%5Forkpack%5Fonmicrosoft%5Fcom%2FDocuments%2FRalf%20Kurtsiefer%20%E2%80%93%20Downloads%2FRK%20Reverse%20Reverb%2Evst3%2Ezip&amp;parent=%2Fpersonal%2Forkpack%5Forkpack%5Fonmicrosoft%5Fcom%2FDocuments%2FRalf%20Kurtsiefer%20%E2%80%93%20Downloads&amp;share=cQq8cz%2DyjL5wTb%5F0RsT8ZYdoEgUDyWg3F8Od2%2DfJQhha7%5FDWCw" target="_blank" rel="noopener noreferrer" aria-label="RK Reverse Reverb – VST3 für Windows (ZIP)" title="VST3 für Windows (ZIP)">RK Reverse Reverb</a>
         <a href="https://orkpack-my.sharepoint.com/:u:/g/personal/orkpack_orkpack_onmicrosoft_com/IQBriGwzzdr_SpXDeZ9bKQd5ASpKF3aCvAp5Hpnc_S6cIg8?e=uYGc6c" target="_blank" rel="noopener noreferrer">IR Hall Plugin</a>
         <a href="https://orkpack-my.sharepoint.com/:u:/g/personal/orkpack_orkpack_onmicrosoft_com/IQCLSQCN07WaQK4SeMwFqARDAbfNjVwQyba2uGH3klgtdLs?e=kT1DI8" target="_blank" rel="noopener noreferrer">Volume mit Mid Side</a>
       </div>
