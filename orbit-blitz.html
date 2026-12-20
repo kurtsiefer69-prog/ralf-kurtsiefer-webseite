@@ -1,5 +1,5 @@
 <!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Orbit Blitz 8</title>
+<title>Orbit Blitz 9</title>
 <style>
 *{box-sizing:border-box;touch-action:none;user-select:none}
 body{margin:0;height:100vh;height:100dvh;display:grid;place-items:center;background:radial-gradient(ellipse at top,#252353,transparent 70%),#060817;color:white;font: bold 15px system-ui}
@@ -21,7 +21,21 @@ footer button{width:calc(var(--unit) * 18);height:calc(var(--unit) * 16)}
 p{text-align:center;font-size:calc(var(--unit) * 3);color:#b6bddc;margin:calc(var(--unit) * 2) 0}
 dialog{background:#161b39;color:white;border:1px solid #7178aa;border-radius:20px;text-align:center;width:min(90vw,360px);line-height:1.55}
 dialog::backdrop{background:#030519bb}dialog button{width:100%;height:48px;font-size:18px;border-radius:12px}
-footer [data-a="u"]{background:#493484;border-color:#bbadff;line-height:1;font-size:calc(var(--unit) * 8)}strong{display:block;font-size:calc(var(--unit) * 3);margin-top:calc(var(--unit) * 1)}p{font-size:calc(var(--unit) * 3.3);margin:calc(var(--unit) * 1.5) 0}p b{color:#fff;background:#493484;padding:calc(var(--unit) * .3) calc(var(--unit) * 1);border-radius:calc(var(--unit) * 1)}main{max-width:50dvh}#blast.fire{font-size:calc(var(--unit) * 4.6);background:#ffdd48;box-shadow:0 0 18px #ffcd4488}#prompt{color:#ffdf60;font-size:calc(var(--unit) * 4)}#prompt[hidden]{display:none}h1{font-size:calc(var(--unit) * 7)}#stage{font-size:calc(var(--unit) * 4.7);color:#ffdc75}#pause{width:calc(var(--unit) * 20);font-size:calc(var(--unit) * 4)}h1{font-size:calc(var(--unit) * 5.7)}#sound,#pause{font-size:calc(var(--unit) * 3.6);width:calc(var(--unit) * 17)}dialog{display:block}dialog:not([open]){display:none}dialog[open]{position:fixed;inset:0;margin:auto;z-index:5;height:fit-content;box-shadow:0 0 0 100vmax #030519bb}dialog{font-size:15px}#help{color:#7bffed}@media(pointer:coarse){#normal{font-size:0}#normal>*{display:none}#normal:after{content:"◀ ▶ Bewegen · ↻ Drehen · ↓ Senken · ⤓ Abwurf";font-size:calc(var(--unit)*3.3)}#go{min-height:56px}dialog{max-height:92vh;overflow:auto;touch-action:pan-y}}[hidden]{display:none!important}</style>
+footer [data-a="u"]{background:#493484;border-color:#bbadff;line-height:1;font-size:calc(var(--unit) * 8)}strong{display:block;font-size:calc(var(--unit) * 3);margin-top:calc(var(--unit) * 1)}p{font-size:calc(var(--unit) * 3.3);margin:calc(var(--unit) * 1.5) 0}p b{color:#fff;background:#493484;padding:calc(var(--unit) * .3) calc(var(--unit) * 1);border-radius:calc(var(--unit) * 1)}main{max-width:50dvh}#blast.fire{font-size:calc(var(--unit) * 4.6);background:#ffdd48;box-shadow:0 0 18px #ffcd4488}#prompt{color:#ffdf60;font-size:calc(var(--unit) * 4)}#prompt[hidden]{display:none}h1{font-size:calc(var(--unit) * 7)}#stage{font-size:calc(var(--unit) * 4.7);color:#ffdc75}#pause{width:calc(var(--unit) * 20);font-size:calc(var(--unit) * 4)}h1{font-size:calc(var(--unit) * 5.7)}#sound,#pause{font-size:calc(var(--unit) * 3.6);width:calc(var(--unit) * 17)}dialog{display:block}dialog:not([open]){display:none}dialog[open]{position:fixed;inset:0;margin:auto;z-index:5;height:fit-content;box-shadow:0 0 0 100vmax #030519bb}dialog{font-size:15px}#help{color:#7bffed}@media(pointer:coarse){#normal{font-size:0}#normal>*{display:none}#normal:after{content:"◀ ▶ Bewegen · ↻ Drehen · ↓ Senken · ⤓ Abwurf";font-size:calc(var(--unit)*3.3)}#go{min-height:56px}dialog{max-height:92vh;overflow:auto;touch-action:pan-y}}[hidden]{display:none!important}
+dialog[open]{width:min(94vw,410px);max-height:94vh;max-height:94dvh;overflow:auto;padding:16px 19px;line-height:1.35}
+dialog,dialog *{touch-action:pan-y}
+dialog h2{margin:0 0 10px;font-size:23px}
+.rules{text-align:left;font-size:clamp(14px,2vh,16px);font-weight:500;color:#e1e6ff}
+.rules div{margin:10px 0}
+.rules b{color:#70f5e1}
+.rules .bomb{border:1px solid #ffbb59;background:#382339;padding:10px 12px;border-radius:12px}
+.bomb b{color:#ffd073}
+#reset{margin-top:9px}
+#stage.warn{background:#ffdf60;color:#211523;border-radius:9px;padding:4px 7px;font-size:calc(var(--unit)*4)}
+#info.warn{background:#442237;color:#ffe590;border:2px solid #ffbd52;font-size:calc(var(--unit)*4)}
+#info.warn::after{content:attr(data-count);font-size:calc(var(--unit)*12);line-height:1.1}
+#blast.wait{background:#384260;color:white;font-size:calc(var(--unit)*3)}
+</style>
 <main><header><h1>ORBIT <i>BLITZ</i></h1><b id="stage">Level 1</b><button id="sound">Ton an</button><button id="pause" aria-label="Pause">Pause</button></header>
 <section><canvas id="field" width="450" height="950"></canvas><aside>
 <article><small>PUNKTE</small><span id="score"></span></article>
@@ -31,7 +45,15 @@ footer [data-a="u"]{background:#493484;border-color:#bbadff;line-height:1;font-s
 <article id="info"></article></aside></section>
 <footer><button data-a="l">◀</button><button data-a="r">▶</button><button data-a="u" title="Drehen mit Pfeil nach oben">↻<strong>DREHEN</strong></button><button data-a="d">↓</button><button id="blast" data-a="b">⤓</button></footer>
 <p id="prompt" hidden></p><p id="normal"><b>↑ Drehen</b> · ← → Bewegen · ↓ Senken<br>Leertaste für Abwurf</p></main>
-<dialog open id="modal"><h2 id="title">Orbit Blitz 8</h2><div id="help">Diese Vorschau startet das Spiel nicht. Bitte scanne den WLAN-QR-Code am PC und öffne den Link in Safari.</div>Fülle Reihen, um sie aufzulösen. Eine einfarbige Reihe bringt dir 6 Sekunden Flugzeit. Tippe oder klicke direkt auf einen Stein. FEUER und die Leertaste schießen geradeaus. Halte die Taste oder den Finger auf dem Spielfeld für eine Sekunde und lass los, um eine Feuerkugel abzufeuern. Lenke mit ◀ und ▶. Nach je 5 Reihen steigst du auf.<br><br><button id="go" hidden>Spiel starten</button><br><br><button hidden id="reset">Neu starten</button></dialog>
+<dialog open id="modal"><h2 id="title">Orbit Blitz · Spielregeln</h2>
+<div id="help">Bitte öffne den Spiel-Link direkt im Browser.</div>
+<div class="rules">
+<div><b>Steine setzen</b> · Mit ◀ ▶ bewegen, mit ↻ drehen, mit ↓ senken und mit ⤓ sofort abwerfen. Volle Reihen verschwinden. Nach 5 Reihen steigt dein Level.</div>
+<div><b>Raumschiff</b> · Fülle eine Reihe mit nur einer Farbe. Ab dem ersten Schuss hast du 6 Sekunden.</div>
+<div><b>Laser</b> · Tippe auf einen Stein, um ihn zu treffen. FEUER oder die Leertaste schießt geradeaus.</div>
+<div class="bomb"><b>Kanonenbombe · 2 Steine</b><br>Halte den Finger 1 Sekunde auf dem Ziel oder halte FEUER oder die Leertaste gedrückt. Wenn die Energieleiste „BEREIT!“ zeigt, lass los. Die Bombe trifft den Stein und einen direkten Nachbarn in derselben Reihe.</div>
+<div><b>Flugende · 3, 2, 1</b> · Hör bei 0 auf zu schießen. Der nächste Stein wartet kurz.</div>
+</div><button id="go" hidden>Spiel starten</button><button hidden id="reset">Neu starten</button></dialog>
 <script>
 function resize(){document.querySelector("main").style.width=Math.min(innerWidth*.96,innerHeight*.50)+"px";document.documentElement.style.setProperty('--unit',document.querySelector('main').clientWidth/100+'px')}resize();window.addEventListener('resize',resize);const panel=document.getElementById('modal')
 function hidePanel(){panel.removeAttribute('open')}
@@ -60,7 +82,7 @@ function tone(f,end,duration,vol=.05,delay=0){
 }
 const $=s=>document.getElementById(s),c=$('field').getContext('2d'),v=$('preview').getContext('2d'),palette=['','#36e4d2','#ff608e','#ffcc47','#937aff'],
 forms=['111','11/10','11/11','111/010','100/111','011/110','1111','010/111/010','101/111','11/01/01']
-let charging=false,energy=0,trigger=null,flightStarted=false,flashTime=0;let board,p,next,points,rows,flight,fall,held,repeat,ray,over,last=0
+let grace=0,charging=false,energy=0,trigger=null,flightStarted=false,flashTime=0;let board,p,next,points,rows,flight,fall,held,repeat,ray,over,last=0
 const lvl=()=>1+Math.floor(rows/5),count=()=>Math.min(4,2+Math.floor((lvl()-1)/2))
 let introColor, introLeft
 function piece(){
@@ -74,7 +96,7 @@ function piece(){
  }else k=1+Math.floor(Math.random()*count())
  return {cells,k,x:4-Math.floor(Math.max(...cells.map(a=>a[0]))/2),y:0}
 }
-function start(){charging=false;energy=0;trigger=null;sparks.length=bolts.length=0;
+function start(){grace=0;charging=false;energy=0;trigger=null;sparks.length=bolts.length=0;
  board=Array.from({length:19},()=>Array(9).fill(0))
  introColor=Math.random()<.5?1:2;introLeft=0;points=rows=flight=fall=0;over=false;held=ray=null;p=piece();next=piece();hidePanel();draw()
 }
@@ -245,7 +267,7 @@ function draw(){
  fighter()
  }else{
  let h=p.y;while(fits(p.x,h+1))h++
- for(let [x,y] of p.cells){c.globalAlpha=.22;tile(c,x+p.x,y+h,p.k);c.globalAlpha=1;tile(c,x+p.x,y+p.y,p.k)}
+ for(let [x,y] of p.cells){if(h>p.y){c.save();c.strokeStyle=palette[p.k];c.globalAlpha=.28;c.lineWidth=2;c.strokeRect(50*(x+p.x)+5,50*(y+h)+5,40,40);c.restore()}tile(c,x+p.x,y+p.y,p.k)}
  }
  if(motion&&!flight){
  let [x,y]=p.cells[0]
@@ -280,16 +302,22 @@ function draw(){
  c.textAlign='center';c.fillStyle='#63ffee';c.font='bold 31px Arial';c.fillText('RAUMSCHIFF BEREIT',225,345)
  c.fillStyle='#ffdf48';c.font='bold 32px Arial';c.fillText('Stein antippen',225,397)
  c.fillText('oder Leertaste drücken',225,436)
- c.fillStyle='white';c.font='bold 23px Arial';c.fillText('1 Sekunde halten für Feuerkugel',225,487)
+ c.fillStyle='white';c.font='bold 23px Arial';c.fillText('1 s halten für Kanonenbombe',225,487)
  }
  $('normal').hidden=!!flight;$('prompt').hidden=!flight
- $('blast').className=flight?'fire':''
- for(let [id,t] of Object.entries({stage:"Level "+lvl(),score:points,lines:rows,level:lvl(),colors:count()+' FARBEN',info:flight?'🚀 '+(flight/1000).toFixed(1)+' s':'Einfarbige Reihe = 🚀 6 s',prompt:charging?(energy===1000?'LOSLASSEN · Feuerkugel!':'Halten · Energie lädt …'):'Stein antippen = 1 Schuss',blast:flight?(flightStarted?'FEUER':'FEUER'):'⤓'}))if($(id).textContent!==String(t))$(id).textContent=t
+ const countdown=flightStarted&&flight<=3000&&flight>1?Math.ceil(flight/1000):0
+ const ending=flight===1||grace>0
+ $('blast').className=flight&&!ending?'fire':ending?'wait':''
+ $('stage').classList.toggle('warn',!!countdown||ending)
+ $('info').classList.toggle('warn',!!countdown||ending)
+ $('info').dataset.count=ending?'0':countdown||''
+ for(let [id,t] of Object.entries({stage:ending?"Stopp":countdown?"Noch "+countdown+" s":"Level "+lvl(),score:points,lines:rows,level:lvl(),colors:count()+' FARBEN',info:ending?'Flug vorbei':countdown?'Flug endet in':flight?'🚀 '+(flight/1000).toFixed(1)+' s':'Einfarbige Reihe = 🚀 6 s',prompt:ending?'Flug vorbei · Feuer loslassen':charging?(energy===1000?'LOSLASSEN · Kanonenbombe!':'Halten · Energie lädt …'):'Stein antippen = 1 Schuss',blast:ending?'STOPP':flight?'FEUER':'⤓'}))if($(id).textContent!==String(t))$(id).textContent=t
 }
 function tick(t){
  let dt=Math.min(100,t-last);last=t
  if(!panel.hasAttribute('open')){
-  if(flight)advance(dt)
+  if(grace>0)grace=Math.max(0,grace-dt)
+ if(flight)advance(dt)
  if(charging&&energy<1000){
  energy=Math.min(1000,energy+dt)
  if(energy===1000)tone(650,1220,.19,.09)
@@ -297,12 +325,16 @@ function tick(t){
  if(held&&(repeat-=dt)<=0){repeat=held==='b'?125:85;act(held)}
  if(flight){
  if(flightStarted){
+ const before=Math.ceil(flight/1000)
  flight=Math.max(0,flight-dt);flashTime-=dt
- if(!flight&&!charging&&!bolts.length){flightStarted=false;spawn()}else if(!flight)flight=1
+ const after=Math.ceil(flight/1000)
+ if(after!==before&&after<=3&&before>0&&flight>0)tone(760,520,.12,.08)
+ if(!flight&&charging)release(trigger,true)
+ if(!flight&&!charging&&!bolts.length){flightStarted=false;grace=1250;tone(480,180,.28,.09);spawn()}else if(!flight)flight=1
 
  }
  }
- else if((fall+=dt)>=Math.max(105,850*.84**Math.max(0,lvl()-5))){fall=0;act('d')}
+ else if(!grace&&(fall+=dt)>=Math.max(105,850*.84**Math.max(0,lvl()-5))){fall=0;act('d')}
  draw()
  }
  requestAnimationFrame(tick)
@@ -326,6 +358,7 @@ function release(id,cancel=false){
  energy=0
 }
 function press(a,id,point=null){
+ if(a==='b'&&grace>0){grace=Math.max(grace,550);return}
  if(panel.hasAttribute('open'))return
  unlock()
  if(a==='b'&&flight){
