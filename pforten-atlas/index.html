@@ -1,10 +1,10 @@
-<!doctype html><html lang=de><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Die dunklen Pforten · Weltenatlas · v1.4</title><link rel="preload" href="bildtafel-0.webp" as="image">
+<!doctype html><html lang=de><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Die dunklen Pforten · Weltenatlas · v1.5</title><link rel="preload" href="Aevi.webp" fetchpriority="high" as="image">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#071317;color:#eee3c9;font:15px Georgia}header,nav,footer,#filters{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px}header{justify-content:space-between;padding:15px 4%;border-bottom:1px solid #94774666;background:#0d1b20}strong{font:22px Georgia;letter-spacing:3px;color:#edce8f}button,a,input,select,textarea{font:inherit;color:inherit;background:#102127;border:1px solid #8e815c66;padding:9px 14px;border-radius:5px;text-decoration:none}button,a{cursor:pointer}button:hover,a:hover,.on{background:#463921;border-color:#dbb978;color:#ffe1a3}#filters{padding:12px}#view{position:relative;width:min(100%,calc((100dvh - 185px)*1.7778));min-width:min(100%,640px);aspect-ratio:16/9;margin:auto;overflow:hidden;touch-action:none;outline:1px solid #ad8b54;cursor:grab}#map{position:absolute;inset:0;background-size:100% 100%;transform-origin:0 0}#view:after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 45px #0009;pointer-events:none}.pin{position:absolute;transform:translate(-50%,-50%) scale(var(--s));padding:0;background:none!important;border:none;color:var(--c);white-space:nowrap}.pin b{display:block;margin:auto;width:29px;line-height:27px;border:1px solid;border-radius:50%;background:#081619;box-shadow:0 2px 6px black;font:19px/27px Georgia}.pin span{position:absolute;top:31px;left:50%;transform:translateX(-50%);background:#031115e8;padding:3px 7px;border-radius:4px;color:#fff4d8;font-size:14px}.pin:hover{z-index:3;filter:brightness(1.4)}footer{padding:12px}small{color:#b4bfba;font:13px system-ui}dialog{background:#102127;color:inherit;border:1px solid #caac74;border-radius:10px;width:min(400px,95vw)}dialog::backdrop{background:#0009}input,select,textarea{width:100%;margin:5px 0 14px;background:#081619}textarea{height:100px}h2{color:#ebc783;margin-top:5px}@media(max-width:760px){header{justify-content:center}button,a{padding:7px;font-size:13px}.pin span{display:none}#view{aspect-ratio:1}#map{height:56.25%;top:22%}}
 #originalNames[hidden],#map.labelsOff .pin span{display:none!important}#textOptions{margin-top:8px}#textOptions button.on::before{content:"✓ "}#filters{padding:6px}header{justify-content:space-around}</style>
 <header><strong>♜ DIE DUNKLEN PFORTEN</strong><nav id="worlds"></nav><button id="add">＋ Eigene Markierung</button></header>
 <nav id="textOptions"><button id="namesToggle">Mit Beschriftung</button><button id="noNames">Keine Beschriftung</button></nav><div id="filters"></div><div id="layerInfo" role="status" style="text-align:center;color:#e3c592;font:13px system-ui"></div><nav id="cityList" aria-label="Aktive Kartenebenen"></nav><nav id="beastList" aria-label="Kreaturen und Völker"></nav><div id="view"><div id="map"></div></div>
-<footer><button id="minus">−</button><button id="reset">100 %</button><button id="plus">＋</button><small id="atlasStatus"></small><a href="../rollenspiele.html">Zurück zu den Rollenspielen</a><a id="download" download>Grundkarte 8K ↓</a><a id="layerDownload" download>Textebene ↓</a><a href="Dunkle-Pforten-Weltenatlas-v1.4.zip" download>Atlas v1.4 · ZIP ↓</a></footer>
+<footer><button id="minus">−</button><button id="reset">100 %</button><button id="plus">＋</button><small id="atlasStatus"></small><a href="../rollenspiele.html">Zurück zu den Rollenspielen</a><a id="download" download>Grundkarte 8K ↓</a><a id="layerDownload" download>Textebene ↓</a><a href="Dunkle-Pforten-Weltenatlas-v1.5.zip" download>Atlas v1.5 · ZIP ↓</a></footer>
 <dialog id="box"><form id="edit"><h2 id="heading"></h2><label>Name<input id="titleField" required maxlength="45"></label><label>Kategorie<select id="typeField"></select></label><label>Beschreibung<textarea id="notes"></textarea></label><button>Speichern</button> <button type="button" id="cancel">Schließen</button> <button type="button" id="removeEntry">Löschen</button></form></dialog>
 <style>.pin.city b{background:#562821;border:2px solid #ffdc92;line-height:26px;box-shadow:0 0 0 2px #241a13,0 3px 8px #000b}
 .pin.city span{background:#2b1d16;border:1px solid #bb9356;font-size:13px}
@@ -407,14 +407,19 @@ let serial=0,now=1,shownURL,volume=0
 const books=[{path:pdfPath,index:seiten,size:buchSize,name:'Grundbuch'},{path:'Aera-der-Pforten.pdf',index:abseiten,size:abSize,name:'Ära der Pforten'}]
 const bookProgress=document.createElement('small')
 document.querySelector('footer').append(bookProgress)
-if(!offline){
+if(!offline)document.addEventListener('DOMContentLoaded',async()=>{
+ const firstMap=new Image()
+ firstMap.fetchPriority='high'
+ firstMap.src=names[0]+ext
+ try{await firstMap.decode()}catch{}
+ await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))
  bookProgress.textContent='Bücher laden im Hintergrund …'
- for(const book of books)book.ready=fetch(book.path,{priority:'low'}).then(async r=>{
+ for(const book of books)book.ready=book.data?Promise.resolve():fetch(book.path,{priority:'low'}).then(async r=>{
  const data=await r.arrayBuffer()
  if(data.byteLength===book.size)book.data=data
  }).catch(()=>{})
  Promise.all(books.map(b=>b.ready)).then(()=>bookProgress.textContent=books.every(b=>b.data)?'✓ Beide Bücher geladen':'Buchseiten auf Abruf')
-}
+},{once:true})
 async function getPage(n,book){
  const [a,b]=book.index[n]
  if(book.data)return book.data.slice(a,b)
@@ -565,7 +570,7 @@ function populate(){
 
 const ext=".webp",svgs=["data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3NjgwIiBoZWlnaHQ9IjQzMjAiIHZpZXdCb3g9IjAgMCAxMDAwIDU2Mi41Ij4KPGcgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZpbGw9IiNmZmYxY2QiIHN0cm9rZT0iIzIxMWMxNyIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBwYWludC1vcmRlcj0ic3Ryb2tlIGZpbGwiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXdlaWdodD0iYm9sZCIgbGV0dGVyLXNwYWNpbmc9IjEiIGZvbnQtc2l6ZT0iMzAiPgo8dGV4dCB4PSIyMiUiIHk9IjU4JSI+TWl0dGVsYWx0ZXI8L3RleHQ+Cjx0ZXh0IHg9Ijc2JSIgeT0iNDAlIj5TYW11cmFpPC90ZXh0Pgo8L2c+PC9zdmc+","data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3NjgwIiBoZWlnaHQ9IjQzMjAiIHZpZXdCb3g9IjAgMCAxMDAwIDU2Mi41Ij4KPGcgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZpbGw9IiNmZmYxY2QiIHN0cm9rZT0iIzIxMWMxNyIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBwYWludC1vcmRlcj0ic3Ryb2tlIGZpbGwiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXdlaWdodD0iYm9sZCIgbGV0dGVyLXNwYWNpbmc9IjEiIGZvbnQtc2l6ZT0iMjEiPgo8dGV4dCB4PSIzOSUiIHk9IjklIj5WaWtpbmdzPC90ZXh0Pgo8dGV4dCB4PSIyNyUiIHk9IjI0JSI+T3JrbGFuZGU8L3RleHQ+Cjx0ZXh0IHg9Ijc4JSIgeT0iMTMlIj5TY2huZWUgdW5kIEVpczwvdGV4dD4KPHRleHQgeD0iOSUiIHk9IjQ0JSI+U3VtcGY8L3RleHQ+Cjx0ZXh0IHg9IjM3JSIgeT0iNDQlIj5GYXJ5czwvdGV4dD4KPHRleHQgeD0iNjMlIiB5PSIzNiUiPkVsZmVuPC90ZXh0Pgo8dGV4dCB4PSI5MSUiIHk9IjUzJSI+U3VtcGY8L3RleHQ+Cjx0ZXh0IHg9IjIzJSIgeT0iNjYlIj5EcmFjaGVuPC90ZXh0Pgo8dGV4dCB4PSI1NyUiIHk9IjcwJSI+WndlcmdlPC90ZXh0Pgo8dGV4dCB4PSIzMCUiIHk9Ijg5JSI+UGlyYXRlbjwvdGV4dD4KPHRleHQgeD0iNzklIiB5PSI3OSUiPkFzc2Fzc2luPC90ZXh0Pgo8L2c+PC9zdmc+","data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3NjgwIiBoZWlnaHQ9IjQzMjAiIHZpZXdCb3g9IjAgMCAxMDAwIDU2Mi41Ij4KPGcgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZpbGw9IiNmZmYxY2QiIHN0cm9rZT0iIzIxMWMxNyIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBwYWludC1vcmRlcj0ic3Ryb2tlIGZpbGwiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXdlaWdodD0iYm9sZCIgbGV0dGVyLXNwYWNpbmc9IjEiIGZvbnQtc2l6ZT0iMjMiPgo8dGV4dCB4PSIyNCUiIHk9IjEwJSI+VGV1ZmVsPC90ZXh0Pgo8dGV4dCB4PSI0OCUiIHk9IjE3JSI+Wm9tYmllPC90ZXh0Pgo8dGV4dCB4PSI4MiUiIHk9IjI3JSI+V2Vyd8O2bGZlPC90ZXh0Pgo8dGV4dCB4PSIyMSUiIHk9IjQyJSI+SGV4ZW4gSsOkZ2VyPC90ZXh0Pgo8dGV4dCB4PSI0MyUiIHk9IjUwJSI+R2Vpc3RlcjwvdGV4dD4KPHRleHQgeD0iMTElIiB5PSI2OSUiPkhleGVuPC90ZXh0Pgo8dGV4dCB4PSI1MSUiIHk9Ijc5JSI+R2FyZ295bGU8L3RleHQ+Cjx0ZXh0IHg9Ijg0JSIgeT0iNzAlIj5WYW1waXJlPC90ZXh0Pgo8L2c+PC9zdmc+","data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3NjgwIiBoZWlnaHQ9IjQzMjAiIHZpZXdCb3g9IjAgMCAxMDAwIDU2Mi41Ij4KPGcgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZpbGw9IiNmZmYxY2QiIHN0cm9rZT0iIzIxMWMxNyIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBwYWludC1vcmRlcj0ic3Ryb2tlIGZpbGwiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXdlaWdodD0iYm9sZCIgbGV0dGVyLXNwYWNpbmc9IjEiIGZvbnQtc2l6ZT0iMjciPgo8dGV4dCB4PSIxOSUiIHk9IjUwJSI+TWVjaGFuaWtlcjwvdGV4dD4KPHRleHQgeD0iODIlIiB5PSI0OCUiPkVsZWt0cm9uaWtlcjwvdGV4dD4KPC9nPjwvc3ZnPg==","data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAwIDkwMCI+PGcgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2ZmZjFjZSIgc3Ryb2tlPSIjMjkxZjE5IiBzdHJva2Utd2lkdGg9IjUiIHBhaW50LW9yZGVyPSJzdHJva2UiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhIiBmb250LXNpemU9IjI1Ij48dGV4dCB4PSIyODIiIHk9IjIzNiI+Tm9yZGFtZXJpa2E8L3RleHQ+PHRleHQgeD0iNDY1IiB5PSI2MDAiPlPDvGRhbWVyaWthPC90ZXh0Pjx0ZXh0IHg9IjgwOCIgeT0iMjEwIj5FdXJvcGE8L3RleHQ+PHRleHQgeD0iODIzIiB5PSI0NzAiPkFmcmlrYTwvdGV4dD48dGV4dCB4PSIxMTY2IiB5PSIyMTQiPkFzaWVuPC90ZXh0Pjx0ZXh0IHg9IjEzOTMiIHk9IjY1MCI+QXVzdHJhbGllbjwvdGV4dD48dGV4dCB4PSI4MjAiIHk9Ijg1MCI+QW50YXJrdGlzPC90ZXh0PjwvZz48L3N2Zz4="]
 let showNames=true
-try{showNames=localStorage.getItem('pforte-originalnamen')!=='aus'}catch{}
+
 function lettering(){
 const layer=document.createElement('img')
 layer.id='originalNames'
@@ -588,13 +593,13 @@ noNames.onclick=()=>setNames(false)
 function setNames(visible){
 showNames=visible
 updateNames()
-try{localStorage.setItem('pforte-originalnamen',showNames?'an':'aus')}catch{}
+
 }
 const names=['Aevi','Varietat','Horror','Steampunk','Erde'], labels=['Aevi','Varietät','Requiem','Ferrum','Erde'], cats=['Städte','Kreaturen','Personen','Pflanzen','Natur & Landschaft','Dunkle Pforten','Orte'],icons=['♜','♞','♟','⚘','△','Ω','⌂'],colors=['#ffd580','#ff9381','#cca8ff','#99e39c','#8edfff','#f6a0ef','#8ee5da']
 let data=[[],[],[],[]]
 const key='pforte-atlas-v1'
 try{data=JSON.parse(localStorage.getItem(key))||data}catch{}
-data[4]??=[];const activeLayers=new Set([0,5])
+data[4]??=[];const activeLayers=new Set()
 let w=0,z=1,x=0,y=0,adding=false,current,drag
 function buttons(el,list,active,fn){el.replaceChildren();list.forEach((s,i)=>{let b=document.createElement('button');b.textContent=s;b.classList.toggle('on',active===i);b.onclick=()=>fn(i);el.append(b)})}
 function render(){
@@ -641,6 +646,7 @@ edit.onsubmit=e=>{e.preventDefault();Object.assign(current,{name:titleField.valu
 removeEntry.onclick=()=>{if(confirm('Eintrag löschen?')){data[w].splice(data[w].indexOf(current),1);save()}}
 home();render()
 </script></html>
+
 
 
 
