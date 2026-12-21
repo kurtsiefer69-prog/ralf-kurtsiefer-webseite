@@ -38,7 +38,7 @@ a{color:#226c5b}#grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}#
 #choose{width:100%;margin-top:12px}#saveAlert{background:#ffddd2;padding:8px;font-size:13px}
 [hidden]{display:none!important}
 @media(min-aspect-ratio:3/5) and (max-height:800px){main{width:min(100%,max(340px,100svh - 295px))}header{padding:6px 12px}#panel{padding:11px 12px 0}.slot{padding:5px 0}#status{margin-bottom:7px}#foot{margin-top:10px}}
-</style></head>
+#feed:disabled{background:#e2e8de;color:#476357;box-shadow:none;cursor:default}#log{text-align:center;font-size:13px;color:#754637;margin:0 0 10px}.times{margin-bottom:7px}</style></head>
 <body><main>
 <header><h1>Katzen füttern</h1><div class="row"><button id="sound" aria-label="Ton einschalten">🔇</button><button id="help" aria-label="Spielregeln">?</button></div></header>
 <div id="saveAlert" hidden>Der Browser blockiert das Speichern. Bitte erlaube lokale Websitedaten.</div>
@@ -49,7 +49,7 @@ a{color:#226c5b}#grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}#
 </div>
 <div id="panel">
 <div class="row"><h2 id="name"></h2><span id="today"></span></div>
-<p id="status" aria-live="polite"></p><div id="times" class="times"></div>
+<p id="status" aria-live="polite"></p><div id="times" class="times"></div><p id="log" aria-live="polite"></p>
 <nav><button class="primary" id="feed">Katze füttern</button>
 <button id="stroke"><svg viewBox="0 0 24 24"><path d="M12 21C-12 5 7 -2 12 7C17 -2 36 5 12 21" fill="#c45146"/></svg>Streicheln</button>
 <button id="all"><svg viewBox="0 0 24 24" fill="#87402e"><circle cx="4" cy="10" r="3"/><circle cx="9" cy="5" r="3"/><circle cx="16" cy="5" r="3"/><circle cx="21" cy="10" r="3"/><path d="M5 18Q12 3 19 18Q21 24 12 21Q3 24 5 18"/></svg>Katzen</button></nav>
@@ -58,11 +58,11 @@ a{color:#226c5b}#grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}#
 <p id="hint">Wähle eine Katze. Jede hat ihren eigenen Spielstand.</p><div id="grid"></div><button id="choose" class="primary"></button></dialog>
 <dialog id="rules"><div class="row"><h2>So geht’s</h2><button onclick="this.closest('dialog').close()">Zurück</button></div>
 <h3>Drei Mahlzeiten täglich</h3><p>Füttere deine Katze um 8, 13 und 19 Uhr. Zwei Stunden früher oder später sind erlaubt. Die Uhr deines Geräts zählt. Pro Zeitfenster genügt eine Portion.</p>
-<p>Eine verpasste Mahlzeit macht sie hungrig. Du kannst ihr dann auch außerhalb der Zeiten einen Snack geben. Dafür gibt es keine Maus. Sie stirbt nie.</p>
+<p>Eine verpasste Mahlzeit macht sie hungrig. Du kannst ihr dann auch außerhalb der Zeiten einen Snack geben. Snacks zählen bei „Heute gefüttert“ mit. Die drei Häkchen und Mäuse gibt es nur für pünktliche Mahlzeiten. Sie stirbt nie.</p>
 <h3>Wachsen und Mäuse sammeln</h3><p>Nach vier vollen Tagen ist sie erwachsen. Nach fünf Tagen bringt jede pünktliche Mahlzeit eine Maus. Für drei Mahlzeiten an einem Tag gibt es abends eine zweite. Tippe auf die Maus im Maul, um sie zu zählen.</p>
 <p>Hungrige Katzen bringen keine neuen Mäuse. Schon verdiente Mäuse warten bis nach dem Füttern. Bei 100 Mäusen präsentiert dir deine Katze fünf Babys. Dann kannst du mit einer anderen Katze weiterspielen.</p>
 <h3>Dein Spielstand</h3><p>Schließen ist jederzeit möglich. Öffne das Spiel wieder im gleichen Browser auf demselben Gerät. Private Fenster oder das Löschen der Websitedaten können den Spielstand entfernen. Die Zeit läuft auch für andere adoptierte Katzen weiter.</p>
 <h3>Streicheln</h3><p>Tippe auf deine Katze oder auf „Streicheln“. Entdecke fünf verschiedene Reaktionen als Kätzchen und später als erwachsene Katze. Streicheln ersetzt keine Mahlzeit.</p><p>Tippe oben auf den Lautsprecher für Tierstimmen. Du hörst sie nur bei geöffnetem Spiel.</p>
 <small><a href="https://commons.wikimedia.org/wiki/File:Meow.ogg">Meow</a> von Dan Crosby (Silas), konvertiert in AAC, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Purring_cat.oga">Purring cat</a> von Mysid, gemeinfrei. <a href="../spiele.html">Zur Spieleseite</a></small></dialog>
-<script src="katzen.js?v=streicheln1"></script><script src="spiel.js?v=streicheln1"></script></body></html>
+<script src="katzen.js?v=alter2"></script><script src="spiel.js?v=alter2"></script></body></html>
 
