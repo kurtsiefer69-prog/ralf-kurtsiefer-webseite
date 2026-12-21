@@ -1,10 +1,10 @@
-<!doctype html><html lang=de><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Die dunklen Pforten · Weltenatlas · v1.2</title><link rel="preload" href="bildtafel-0.webp" as="image">
+<!doctype html><html lang=de><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Die dunklen Pforten · Weltenatlas · v1.3</title><link rel="preload" href="bildtafel-0.webp" as="image">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#071317;color:#eee3c9;font:15px Georgia}header,nav,footer,#filters{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px}header{justify-content:space-between;padding:15px 4%;border-bottom:1px solid #94774666;background:#0d1b20}strong{font:22px Georgia;letter-spacing:3px;color:#edce8f}button,a,input,select,textarea{font:inherit;color:inherit;background:#102127;border:1px solid #8e815c66;padding:9px 14px;border-radius:5px;text-decoration:none}button,a{cursor:pointer}button:hover,a:hover,.on{background:#463921;border-color:#dbb978;color:#ffe1a3}#filters{padding:12px}#view{position:relative;width:min(100%,calc((100dvh - 185px)*1.7778));min-width:min(100%,640px);aspect-ratio:16/9;margin:auto;overflow:hidden;touch-action:none;outline:1px solid #ad8b54;cursor:grab}#map{position:absolute;inset:0;background-size:100% 100%;transform-origin:0 0}#view:after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 45px #0009;pointer-events:none}.pin{position:absolute;transform:translate(-50%,-50%) scale(var(--s));padding:0;background:none!important;border:none;color:var(--c);white-space:nowrap}.pin b{display:block;margin:auto;width:29px;line-height:27px;border:1px solid;border-radius:50%;background:#081619;box-shadow:0 2px 6px black;font:19px/27px Georgia}.pin span{position:absolute;top:31px;left:50%;transform:translateX(-50%);background:#031115e8;padding:3px 7px;border-radius:4px;color:#fff4d8;font-size:14px}.pin:hover{z-index:3;filter:brightness(1.4)}footer{padding:12px}small{color:#b4bfba;font:13px system-ui}dialog{background:#102127;color:inherit;border:1px solid #caac74;border-radius:10px;width:min(400px,95vw)}dialog::backdrop{background:#0009}input,select,textarea{width:100%;margin:5px 0 14px;background:#081619}textarea{height:100px}h2{color:#ebc783;margin-top:5px}@media(max-width:760px){header{justify-content:center}button,a{padding:7px;font-size:13px}.pin span{display:none}#view{aspect-ratio:1}#map{height:56.25%;top:22%}}
 #originalNames[hidden],#map.labelsOff .pin span{display:none!important}#textOptions{margin-top:8px}#textOptions button.on::before{content:"✓ "}#filters{padding:6px}header{justify-content:space-around}</style>
 <header><strong>♜ DIE DUNKLEN PFORTEN</strong><nav id="worlds"></nav><button id="add">＋ Eigene Markierung</button></header>
 <nav id="textOptions"><button id="namesToggle">Mit Beschriftung</button><button id="noNames">Keine Beschriftung</button></nav><div id="filters"></div><div id="layerInfo" role="status" style="text-align:center;color:#e3c592;font:13px system-ui"></div><nav id="cityList" aria-label="Aktive Kartenebenen"></nav><nav id="beastList" aria-label="Kreaturen und Völker"></nav><div id="view"><div id="map"></div></div>
-<footer><button id="minus">−</button><button id="reset">100 %</button><button id="plus">＋</button><small id="atlasStatus"></small><a href="../rollenspiele.html">Zurück zu den Rollenspielen</a><a id="download" download>Grundkarte 8K ↓</a><a id="layerDownload" download>Textebene ↓</a><a href="Dunkle-Pforten-Weltenatlas-v1.2.zip" download>Atlas v1.2 · ZIP ↓</a></footer>
+<footer><button id="minus">−</button><button id="reset">100 %</button><button id="plus">＋</button><small id="atlasStatus"></small><a href="../rollenspiele.html">Zurück zu den Rollenspielen</a><a id="download" download>Grundkarte 8K ↓</a><a id="layerDownload" download>Textebene ↓</a><a href="Dunkle-Pforten-Weltenatlas-v1.3.zip" download>Atlas v1.3 · ZIP ↓</a></footer>
 <dialog id="box"><form id="edit"><h2 id="heading"></h2><label>Name<input id="titleField" required maxlength="45"></label><label>Kategorie<select id="typeField"></select></label><label>Beschreibung<textarea id="notes"></textarea></label><button>Speichern</button> <button type="button" id="cancel">Schließen</button> <button type="button" id="removeEntry">Löschen</button></form></dialog>
 <style>.pin.city b{background:#562821;border:2px solid #ffdc92;line-height:26px;box-shadow:0 0 0 2px #241a13,0 3px 8px #000b}
 .pin.city span{background:#2b1d16;border:1px solid #bb9356;font-size:13px}
@@ -68,6 +68,13 @@
 .alternate{display:block;margin:10px auto 0;color:#ead1a0;font-size:14px}
 #cityDialog .plan[style*="bildtafel"]{box-sizing:content-box;width:calc(100% - 2px);padding:0;aspect-ratio:4/3;background-origin:content-box!important;background-clip:content-box!important}
 #cityDialog.large .plan[style*="bildtafel"]{max-width:min(100%,92vh)}
+
+#cityDialog summary{cursor:pointer;color:inherit;font-weight:bold;padding:10px 0}
+#cityDialog .source input{max-width:100%;color:#573821}
+#cityDialog .source details div{display:grid;gap:5px;margin-top:8px}
+.pin.portal b{box-shadow:0 0 9px #ed84f8;border:2px solid #ffc8fd}
+#worlds{flex-wrap:wrap}
+#cityList{max-height:17vh;overflow:auto}
 </style><dialog id="cityDialog" aria-label="Eintrag im Weltenatlas"></dialog><script>
 const towns=[
 [0,9,47,'Esrael','Hafenstadt',[66,67],'Von den Kais gelangen Gewürze, Wein und Kakao ins Landesinnere. Über der Ostseite thront das Schloss, am Westufer residiert der Bischof.'],
@@ -249,6 +256,142 @@ area(3,94,50,'Ostküste',203,'Vor der Küste fallen die Klippen zum Meer ab. Von
 creatures.push([3,89,58,'Künstlicher Mensch','Geek Grove',[209,201],'In Geek Grove handeln künstliche Menschen auf Befehl. Was geschieht, wenn ihnen jemand die Wahl lässt?','209-3'])
 creatures.sort((a,b)=>a[3].localeCompare(b[3],'de'))
 
+const plants=[],gates=[],sites=[]
+function addLore(list,w,x,y,title,sub,refs,note,img){
+ list.push([w,x,y,title,sub,refs,note,img])
+}
+for(const [title,x,y,note] of [
+ ['Altenhof',28,12,'Seit zwei Wintern fehlt der Priester. Nachts sieht man Lichter im Eismoor.'],
+ ['Burgfeste Arnstein',28,25,'Ritter Ulrich kontrolliert hier den einzigen Pass aus der Nordmark.'],
+ ['Sankt Josef',36,29,'Kloster und Kathedrale ziehen Pilger an.'],
+ ['Blankenburg',16,36],['Genesis',25,48,'Das Konzil von 963 verbot unter Anastasius IV. den Fortschritt.'],
+ ['Esrael',14,54,'Rund 165.000 Menschen leben in der Bucht. Ihr Wappen zeigt ein goldenes Kreuz auf Blau.'],
+ ['Exodus',32,65,'Am See reagiert der Bischof auf die Plagen mit noch strengeren Kontrollen.'],
+ ['Salem',28,81,'Der Bischof hat mit Genesis gebrochen. Im Verborgenen wächst der Widerstand.'],
+ ['Kaisersitz',84,54,'In der Kaiserstadt wird am Hof Ryūgo gesprochen. Im Palast liegt der Schädel eines jungen Drachen.']
+]){
+ const t=towns.find(t=>!t[0]&&t[3]===title)
+ t[1]=x;t[2]=y;if(note)t[6]+=' '+note
+ t[5].push(...({Genesis:[74,75],Exodus:[219],Salem:[71,105],Kaisersitz:[129,217],'Sankt Josef':[68]}[title]||[]),65)
+}
+const A=(...pages)=>pages.map(p=>-p)
+function lore(list,w,x,y,sub,rows){
+ for(const [name,refs,note,img] of rows)addLore(list,w,x,y,name,sub,Array.isArray(refs)?refs:[refs],note,img)
+}
+lore(characters,0,14,54,'Esrael',[
+ ['Graf Bellinghausen',[66,67],'Der 43-jährige Graf zu Esrael verhandelt von seinem Schloss auf der östlichen Klippe aus um die Vorrechte der Stadt.',0],
+ ['Saskia Adente',67,'Die Vorsteherin der Handwerksgilden lenkt inoffiziell die Geschicke der Hafenstadt.',1],
+ ['Weihbischof Lohauser',67,'Am Westufer predigt der weißbärtige Geistliche gegen die Unmoral. Mit dem Grafen ringt er um Einfluss.',2],
+ ['Grandor',67,'Wer den unscheinbaren Mann unterschätzt, ahnt wenig von seiner Macht über die Diebesgilde.',3],
+ ['Brand Eisenhand',13,'Der Sohn eines Hafenarbeiters verdient sein Geld als Söldner. Seine liebste Waffe ist die Armbrust. Eine Narbe erinnert ihn an einen Ork von Frosthall.',12],
+ ['Mira von Thalanor',[15,67],'Bei ihrer Geburt erloschen die Kerzen. Mit sechs Jahren kam die menschliche Magierin an die Akademie des Reinen Glaubens. Sie vergisst nichts, was sie gelesen hat.',13]
+])
+lore(characters,0,25,48,'Genesis und das Kaiserreich',[
+ ['Kaiser Friedrich II.',68,'Von Genesis aus regiert Friedrich den Westen Aevis. Am Pass in der Nordmark kann er auf die Treue Ulrichs zählen.',4],
+ ['Papst Gregor',[68,75],'Seit 1253 steht Gregor an der Spitze der Kirche. Im Jahr 1263 feiert er sein zehnjähriges Amtsjubiläum. Seine Garde patrouilliert in Genesis.',5],
+ ['Anastasius IV.',[74,75],'Historische Figur des Konzils von Genesis. Seine Amtszeit von 958 bis 971 prägte den Umgang der Kirche mit neuen Erkenntnissen. Die Chronik nennt seine Nachfolger bis zu Gregor.'],
+ ['Johann von Soest',[72,73],'Der oberste Inquisitor trägt einen Kapuzenmantel. Seine Inquisition verfolgt Menschen, die Magie wirken.',6],
+ ['Die Verschwörer',73,'Ihre Mäntel tragen keine religiösen Zeichen. Wer mit der Obrigkeit in Konflikt gerät, könnte in ihnen Verbündete finden.']
+])
+lore(characters,0,28,25,'Burgfeste Arnstein',[['Ulrich von Arnstein',72,'Der Ritter und Kastellan kennt den Bogen der Väter. Seine Treue gilt vor allem dem Kaiser.']])
+lore(characters,0,28,81,'Salem',[['Bischof von Salem',[70,71],'Der eigenmächtige Kirchenfürst lässt vermeintliche Hexen jagen. Sein Name bleibt im Buch offen.']])
+lore(characters,0,32,65,'Exodus',[['Bischof von Exodus',[69,70],'Der Bischof setzt in der wohlhabenden Stadt am See auf strenge religiöse Aufsicht.']])
+lore(characters,0,84,54,'Reich der aufgehenden Sonne',[
+ ['Kaiser Ryūjin',[78,221],'Der Drachenkaiser empfängt seine Besucher auf einem Thron aus Gold und Jade.',7],
+ ['Takenari',79,'Der erste Samurai des Kaisers ist an seiner roten Rüstung zu erkennen.',8],
+ ['Tokugane',79,'Der Samurai des Ostens trägt einen schwarzen Helm mit Hörnern.',9],
+ ['Sasagiri',79,'Seine türkisfarbene Rüstung kennzeichnet den Samurai des Südens.',10],
+ ['Miyashiro',79,'Der weißbärtige Samurai wacht über den Norden des Reichs.',11]
+])
+lore(characters,0,68,31,'Berge des Ostens',[['Rōnin',79,'In den Bergen suchen rebellische Schwertmeister ein Leben in Freiheit.']])
+lore(landscape,0,27,13,'Nordmark',[['Eismoor',[42,72],'Im kalten Moor nahe Altenhof flackern Lichter um den schwarzen Bogen der Väter.']])
+lore(landscape,0,48,49,'Zwischen den Reichen',[['Sturmsee',65,'Das Meer trennt das westliche Kaiserreich vom Land der Samurai.']])
+lore(landscape,0,25,78,'Süden',[['Sümpfe von Salem',[42,70],'Zwischen Moor und Wasser liegt eine versunkene Kapelle.']])
+lore(plants,0,21,38,'Wälder und Auen des Westens',[['Eichen und Buchen',74,'Laubbäume prägen die feuchten Wälder.'],['Fichten und Kiefern',74,'Zwischen den Laubhölzern stehen ausgedehnte Nadelwälder.'],['Weiden und Pappeln',74,'Diese Bäume folgen den Flussläufen durch das Kaiserreich.']])
+lore(plants,0,25,78,'Moore und Heiden',[['Torfmoos und Heidekraut',74,'Die niedrigen Pflanzen bedecken weite Teile der feuchten Moor- und Heidelandschaft.']])
+lore(plants,0,69,67,'Land der Samurai',[['Bambus und Kiefern',77,'Unter den hohen Halmen und Bäumen überzieht Moos die Hänge.'],['Reis',[76,77],'Die Bauern legen an den Hängen der Dörfer bewässerte Terrassen an.']])
+lore(sites,0,14,54,'Esrael',[
+ ['Kirchen von Esrael',67,'Sankt Esrael steht im Zentrum. Im Westen liegt die Albertus-Magnus-Kirche des Bischofs, im Osten die Friedenskirche.'],
+ ['Die drei Akademien',67,'Im Osten unterrichten Mönche an der Akademie des Reinen Glaubens. Im Westen lernt man das Handwerk, in der Mitte Handel und Buchhaltung.'],
+ ['Zum Goldenen Eber und Beim Edlen Gast',67,'Beide Gasthäuser liegen im wohlhabenden Westen der Hafenstadt.']])
+lore(sites,0,69,67,'Reich der aufgehenden Sonne',[['Samuraidorf',[76,77],'Beispiel eines Dorfes am Hügel. Zwischen Häusern aus Holz und Bambus liegen Basar und Reisterrassen.']])
+lore(towns,0,18,22,'Nordmark',[['Grauwiek',A(16,17,19),'In der Bucht liegt ein Fischerdorf mit Hafen und einer Kapelle auf dem Hügel. Von der Taverne Zum Walfisch führt der Weg durch den Wald zum Pass von Arnstein.','grau']])
+lore(towns,0,34,48,'Kaiserliche Kernlande',[['Karnten',A(185,186,187),'Am Südufer des Rauflusses liegt eine wohlhabende Handelsstadt. Die Herberge steht am Westtor. Vom Nordtor führt eine Brücke zum Wald. Im Kontorviertel stehen die prächtigsten Häuser der Stadt.','karn']])
+lore(characters,0,18,22,'Grauwiek',[['Hinnerk Tammen',A(17,18,19),'Der 58-jährige Wirt im Walfisch fuhr früher selbst zum Heringsfang. Heute trägt er ein Holzbein und kennt die Gefahren auf dem Weg nach Genesis.',14]])
+lore(characters,0,25,34,'Straße nach Genesis',[['Kuno',-20,'Der Köhlersohn führt drei hungrige Wegelagerer an. Proviant kann einen Kampf verhindern.']])
+lore(creatures,0,24,28,'Nordmark',[['Die Weiße Frau',A(21,22,23),'An der alten Eiche winkt ein Geist den Reisenden. Die Frau erinnert sich an blaue Fensterläden und einen Brunnen. Sie bietet einen Pakt an.',15],['Wölfe',A(19,194),'Im Frühjahr ziehen hungrige Rudel aus den Bergen. Auch am Nordufer des Rauflusses lauern Wölfe.'],['Keiler',-19,'Im Wald können Reisende tagsüber auf einen Keiler treffen.'],['Bär',-20,'Frisch aus dem Winterschlaf folgt er dem Geruch der Vorräte. Feuer und Lärm können ihn vertreiben.']])
+lore(sites,0,18,22,'Grauwiek',[['Zum Walfisch',A(17,18),'Wenn die Fischer auf See sind, hält Hinnerk für sich allein ein kleines Feuer im Kamin am Leben.','walf']])
+lore(sites,0,34,48,'Karnten',[['Kontorviertel',A(190,197,199),'Glaslaternen beleuchten den ovalen Kontorplatz. Hier steht das dreigeschossige Handelshaus Bremmold.'],['Nordtor',A(187,194,195),'Jenseits der Brücke liegt die Waldlichtung, auf der bei Vollmond ein Licht erscheint.']])
+lore(landscape,0,35,44,'Karnten',[['Raufluss',-187,'Der Fluss trennt Karnten von der bewaldeten Nordseite.']])
+lore(landscape,0,39,48,'Östlich von Karnten',[['Kupfergrotte',A(201,202,211),'Eine kleine Felsgruppe in der nebligen Moorebene verbirgt den Eingang zur Grotte.']])
+lore(characters,0,34,48,'Karnten',[
+ ['Die alte Trulde',A(188,189),'Trulde spricht die Reisenden auf der Straße an. Sie hat von einem Licht gehört, das nachts durch die Stadt zieht.'],
+ ['Klara Bohlhaus',-191,'Die ehemalige Putzfrau aus dem Hafenviertel verkauft Informationen auf dem Kontorplatz. Sie spart für einen eigenen Laden.'],
+ ['Hemming Halder',-191,'Der Sohn eines Fährmanns hat es bis ins Zollhaus geschafft. Seit Karlmanns Tod plagt ihn sein Gewissen.'],
+ ['Alandra Schraiber',A(195,196),'Bei Vollmond trifft Alandra ihren Mann auf der Lichtung am Nordufer. Sie bittet um Hilfe bei der Suche nach seinem Ring.'],
+ ['Karlmann Schraiber',A(196,197),'Der Tuchhändler lieh sich für seine Hochzeit Geld. Sein verlorener Ehering verbindet ihn noch immer mit Karnten.'],
+ ['Juncker Oswald Bremmold',A(197,204),'Der wohlhabende Handelsherr führt ein kostbares Rapier und tritt mit zwei Leibwächtern auf.']])
+lore(creatures,0,34,46,'Karnten',[['Das Licht am Kontor',A(193,195,197),'In den Gassen erscheint nachts eine leuchtende Gestalt. Bei Vollmond lohnt die Suche auf der anderen Flussseite.','licht']])
+
+
+lore(towns,4,52,12,'Norwegen · 2041',[['Tromsø',[63,-7],'Die norwegische Regierung bringt das Expeditionsteam in einem kleinen Vortragsraum zusammen. Von hier beginnt die Mission zum Nordpol.']])
+lore(towns,4,52,28,'Böhmen · 1887',[['Prag',A(24,29,35),'Das Zimmer ohne Zugang liegt in der Altschulgasse. Im Judenviertel führen Spuren zur Altneusynagoge, zum alten Friedhof und zur Kellerkneipe Loisitschek.']])
+lore(towns,4,27,34,'Manhattan · 2041',[['New York',A(137,144,145),'Eine Gruppe Jugendlicher beobachtet nachts im Central Park ein Ritual. Die Wege durch die Ramble führen dicht am Versteck der Hexen vorbei.','park']])
+lore(sites,4,50,5,'Nordpol · März 2041',[['Plattform Ymir',[62,63,64],'Die Forschungsplattform des Norwegischen Polarinstituts treibt über dem eisfreien Nordpol. Eine Bohrung in 380 Metern Tiefe traf am 2. Januar auf einen elf Meter hohen schwarzen Bogen.','ymir']])
+lore(characters,4,50,5,'Isaak-Mission · Grundbuch',[
+ ['Dr. Sigrid Aune',[63,64],'Die Geophysikerin entdeckte das Tor und leitet die Forschung an Bord. Ihr Sohn in Tromsø glaubt, sie arbeite auf einer Bohrinsel.'],
+ ['Håkon Lindqvist',[63,64],'Der Kommandeur der Spezialkräfte geht als Erster durch das Tor. Niemand darf allein hindurchgehen.'],
+ ['Dr. Emil Bråthen',[63,64],'Arzt und Biologe der Expedition. Seit er die Ratte durch das Tor schickte, schläft er schlecht.']])
+lore(characters,4,51,17,'Norwegen · 2041',[
+ ['Astrid Moe',[62,63,-6],'Die Staatssekretärin verantwortet die Mission politisch. Sie spricht vor dem Aufbruch persönlich mit allen Teilnehmern.'],
+ ['Expedition aus „Durch das Tor“',A(60,61,62,63,64,65,66,67),'Die Spielvorlagen des Abenteuerbands führen Dr. Sigrid Selbert, Håkon Schmid und Dr. Emil Dehler. Zur Auswahl stehen außerdem Ingrid Wessel, Jonas Menzel, Dr. Marta Nadig, Magnus E. Tryvik und Kari Zinn.']])
+lore(characters,4,52,28,'Prag · 1887',[
+ ['Gustav Meyrink',A(8,28,37),'Der spätere Autor des Romans „Der Golem“ verbindet die Geschichte der Prager Gassen mit der Expedition von 2041.'],
+ ['Aaron Wassertrum',-30,'Der Trödler steht in der Tür seines Ladens in der Hahnpassgasse.'],
+ ['Athanasius Pernath',-31,'Der Gemmenschneider arbeitet unter dem Dach in der Hahnpassgasse.'],
+ ['Rosina und Charousek',A(32,33),'Das Mädchen aus der Gasse und der mittellose Student gehören zu den Begegnungen im Prager Judenviertel.']])
+lore(characters,4,27,34,'New York · 2041',[
+ ['Nerys',-148,'Die junge Novizin soll den Hexen vor dem großen Ritual von den Menschen dieser Welt berichten.'],
+ ['Die Älteste',A(162,163,164),'Die weißhaarige Schwester versammelt die Hexen zur Vollmondnacht im Park.'],
+ ['Die acht Freunde',A(175,176,177,178,179,180,181,182,183),'Serena Joyner, Travis Barkley, Josh Edelman, Megan Ledecky, Simone und Justin Lamb, Laila Swoopes und Aaron Brady verbindet die Liebe zum Sport.']])
+lore(creatures,4,27,34,'Central Park',[['Rabenschwarm',-209,'Die Vögel stürzen sich auf Gesichter. Licht und Lärm treiben sie auseinander.'],['Schwarze Katze',-209,'Sie ist schneller als ein Hund und führt die Hexen auf die Spur ihrer Opfer.']])
+lore(creatures,4,52,28,'Prager Sage',[['Golem',A(28,210),'Der Sage nach schuf ein Rabbiner einen Menschen aus Lehm. Sein Körper soll auf dem Dachboden der Altneusynagoge liegen.']])
+lore(landscape,4,27,34,'Manhattan',[['The Ramble',A(144,145),'Verschlungene Pfade durchziehen den wildesten Teil des Central Parks.']])
+lore(plants,4,27,34,'Central Park',[['Eiben und Rhododendron',-144,'Mit dornigen Brombeerranken bilden die alten Eiben und Sträucher ein fast undurchdringliches Dickicht.']])
+lore(landscape,4,21,34,'Nordamerika · 2041',[['Versunkene Küsten',[59,64],'Der gestiegene Meeresspiegel verschlang Millionenstädte. Zwischen den Ruinen leben Schmuggler und Plünderer. Die Markierung steht beispielhaft für die Küstenregion.']])
+lore(landscape,4,51,52,'Erde · 2041',[['Äquatorgürtel',[54,59,61],'Der Äquator wird in den 2030er Jahren zum wirtschaftlichen Anziehungspunkt. Afrika ist 2041 in drei Verwaltungszonen gegliedert.']])
+lore(towns,1,25,24,'Orklande',[['Orkstadt',A(71,80,89),'In der Nähe der Stadt halten die Orks Goblins in Käfigen gefangen. Hinter der Stadt liegt das Knochenfeld.']])
+lore(sites,1,28,29,'Lichtung der Orklande',[['Portal der Liebe',-97,'Eine Nekromantin und ein Ork errichteten diesen Steinbogen für ihr Eheversprechen. Der Blick hindurch fällt auf den Wald derselben Welt.']])
+lore(characters,1,25,24,'Orklande',[['Grisko Kesselkratzer',-75,'Der alte Goblin bittet die Reisenden um Hilfe für sein versklavtes Volk.'],['Mutter Wurzel',-80,'Die Goblin-Hexe kennt den Weg zu den Schlüsseln der Käfige.'],['Flink',-84,'Der Enkel der Hexe muss in der Mine arbeiten.'],['Durzog',-89,'Der Ork bewacht die Käfige der Gefangenen.']])
+lore(characters,1,31,45,'Goblininsel',[['Der Große',-110,'Der Anführer der Goblins residiert im Staatssitz.'],['Rührlöffel',-122,'Der Oberkoch leitet die große Küche der Goblins. Wer ihn nach seiner Kindheit fragt, lernt ihn besser kennen.'],['Oriana',A(125,129,130),'Die alte Fary spielte schon als Kind an der Schlafenden Pforte. Sie kennt einen geheimen Pfad an der Küste.'],['Pim',-129,'Das junge Fary-Kind kann noch nicht fliegen.']])
+lore(plants,1,25,24,'Knochenfeld',[['Mondmohn',-211,'Die weißen Blüten öffnen sich nachts hinter der Orkstadt. Mutter Wurzel braucht sie für ihren Schlaftrunk.']])
+lore(plants,1,31,45,'Goblininsel',[['Schlummerhut',-211,'Dieser violette Pilz trägt weiße Punkte. Wer ihn isst, schläft zwei Tage.']])
+function route(title,from,to,mode,pages,note){
+ for(const [a,b,back] of [[from,to,false],[to,from,true]]){
+ if(!a)continue
+ const [w,x,y,place]=a
+ const dest=b?['Aevi','Varietät','Requiem','Ferrum','Erde'][b[0]]+' · '+b[3]:'Ziel unbekannt'
+ const line=mode==='beide'?'↔ '+dest:back?'Ankunft aus '+dest:'→ '+dest
+ const it=[w,x,y,title+(title==='Pforte der Toten'?' · '+(back?'Ankunft':'Eingang'):''),place+' · '+line,pages,(mode==='beide'?'In beide Richtungen begehbar. ':mode==='ein'?'Einbahnweg. ':mode==='weg'?'Nur diese Reiserichtung ist im Abenteuer beschrieben. ':'')+note]
+ gates.push(it)
+ if(title==='Pforte in der Gruft')it[7]='gruft';if(title==='Tor Isaak'&&w===4)it[7]='ymir';if(b)it.other=b
+ }
+}
+route('Tor Isaak',[4,50,5,'Ymir am Nordpol · 2041'],[0,29,10,'Bogen der Väter · Eismoor bei Altenhof · 1263'],'ein',[42,62,63,64,-12],'Am 14. März bricht die Expedition von der Forschungsplattform auf. Von der Nordmark aus führt durch diesen Bogen kein Weg zurück.')
+route('Tor Abraham',[0,24,82,'Versunkene Kapelle bei Salem'],[1,61,36,'Tor der Menschen · Wasserfallgebirge'],'beide',[42,104,105],'Elfen bewachen den westlichen Gebirgsrand bei Tag und Nacht.')
+route('Tor der untergehenden Sonne',[0,94,52,'Ostklippe der Samurai'],[1,23,67,'Rotes Plateau der Dracheninsel'],'beide',[43,129,130],'Ein ausgewachsener Drache passt nicht durch den Bogen. Ein Jungdrache gelangte einst auf die andere Seite.')
+route('Schlafende Pforte',[1,42,45,'Blütenhain der Farys'],null,'',[43,100],'Noch nie sah jemand diesen Bogen offen. Seit drei Nächten flackert der Schleier.')
+route('Pforte des Sandes',[1,79,79,'Haupttempel von Sarrakesh'],[2,14,68,'Kapelle im Hörigenfeld'],'beide',[44,123],'Der Weg unter dem Tempel verbindet Assassinen und Hexen. Gifte und Flüche wechseln hier die Welt.')
+route('Pforte der Toten',[2,10,72,'Dritter Turm des Zirkels'],[2,49,17,'Turm der Seelen'],'ein',[44],'Beide Enden liegen auf Requiem. Von der Nekromanteninsel führt der Rückweg übers Meer.')
+route('Stille Lichtung',[2,81,27,'Werwolfinsel'],[3,92,42,'Roboterfabrik in Cyber City'],'beide',[45,200],'Am Rand der Lichtung enden sämtliche Wolfsspuren. Auf Ferrum liegt die Pforte in einer stillgelegten Fabrik.')
+route('Pforte der Asche',[2,11,79,'Südklippe der Hexeninsel'],[3,50,48,'Mitte des Wastelands'],'beide',[45,195],'Die Minotauren flohen hier vor den Hexen. Auf der anderen Seite wartet eine wasserlose Wüste.')
+route('Pforte in der Gruft',[0,25,39,'Kerzengruft · Lage geschätzt'],[4,52,28,'Prag · Zimmer ohne Zugang · 1887'],'weg',A(23,24,25),'Die Weiße Frau kennt die Steintreppe in die Tiefe. Der Übergang verändert auch die Kleidung der Reisenden.')
+route('Pforte im Wald',[4,49,16,'Norwegen · Waldlichtung'],[1,22,22,'Orklande nahe der Orkstadt'],'weg',A(69,70,71),'Brandgeruch lockt Wanderer zum steinernen Bogen. Dahinter liegen Wiesen, Tannen und ein glitzernder Fluss. Die genaue Waldlage bleibt offen.')
+route('Verborgene Pforte',[1,19,29,'Küste der Orklande'],null,'',A(129,130,131,135),'Oriana kennt die Grotte hinter dem Wasserfall. Selbst die alte Fary weiß nicht, wohin der schwarze Bogen führt.')
+route('Pforte im Central Park',[2,13,74,'Hexenreich · genauer Ort unbekannt'],[4,27,34,'New York · The Ramble'],'weg',A(137,144,145,168),'Im Gebüsch des Central Parks verbirgt sich der Zugang der Hexen. Kein Pfad führt durch das Dickicht.')
+
+
+
 const frames=["67","80","93","94","99","101","104","106-0","106-1","106-2","106-3","106-4","106-5","107-0","107-1","107-2","107-3","107-4","107-5","107-6","107-7","107-8","115-0","115-1","115-2","115","131-0","131-1","131-2","131-3","131-4","131-5","132-0","132-1","132-2","132-3","132-4","132-5","132-6","132-7","132-8","162-0","162-1","162-2","162-3","162-4","162-5","163-0","163-1","163-2","163-3","163-4","163-5","163-6","163-7","163-8","164-0","164-1","164-2","164-3","164-4","164-5","164-6","164-7","164-8","182-0","182-1","182-2","182-3","182-4","182-5","183-0","183-1","183-2","183-3","183-4","183-5","183-6","183-7","183-8","184-0","184-1","193","203","208-0","208-1","208-2","208-3","208-4","208-5","209-0","209-1","209-2","209-3","209-4","209-5","209-6","209-7","209-8","210-0","210-1"];
 const paintings=["131-1","132-2","132-1","182-1","182-2","182-3","183-0","183-1","184-0","208-3","208-4","208-5","80","93","94","99","101","104","106-0","106-1","106-2","106-3","106-4","106-5","107-0","107-1","107-2","107-3","107-4","107-5","107-6","107-7","107-8","115-0","115-1","115-2","115","131-0","131-2","131-3","131-4","131-5","132-0","132-3","132-4","132-5","132-6","132-7","132-8","162-0","162-1","162-2","162-3","162-4","162-5","163-0","163-1","163-2","163-3","163-4","163-5","163-6","163-7","163-8","164-0","164-1","164-2","164-3","164-4","164-5","164-6","164-7","182-0","182-4","182-5","183-2","183-3","183-4","183-5","183-6","183-7","183-8","184-1","193","208-1","208-2","209-0","209-1","209-3","209-4","209-5","209-6","209-7","209-8","210-0","210-1"];
 const seiten=[null,[2259,105170],[105549,196232],[196616,394923],[395308,529676],[530061,701222],[701607,863538],[863923,1011014],[1011399,1172794],[1173179,1316916],[1317301,1476162],[1476547,1641710],[1642095,1757281],[1757666,1898853],[1899238,2035675],[2036060,2176862],[2177247,2317052],[2317437,2455839],[2456224,2597724],[2598109,2763452],[2763837,2913811],[2914196,3053683],[3054068,3192884],[3193269,3330101],[3330486,3470589],[3470974,3626922],[3627307,3784228],[3784613,3914826],[3915211,4033447],[4033832,4159033],[4159418,4302316],[4302701,4464846],[4465231,4621846],[4622235,4780823],[4781213,4908329],[4908719,5015370],[5015760,5174311],[5174701,5298335],[5298725,5494449],[5494839,5668308],[5668698,5857788],[5858178,6014308],[6014698,6152747],[6153137,6295468],[6295858,6431111],[6431501,6578892],[6579282,6774716],[6775106,6938165],[6938555,7149338],[7149728,7288122],[7288512,7504544],[7504934,7695602],[7695992,7910949],[7911339,8111926],[8112316,8336625],[8337015,8521825],[8522215,8718406],[8718796,8938535],[8938925,9129113],[9129503,9349959],[9350349,9570564],[9570954,9753809],[9754199,9933796],[9934186,10122424],[10122814,10296691],[10297081,10502704],[10503094,10654268],[10654658,10836399],[10836789,11003399],[11003789,11221844],[11222234,11401539],[11401929,11585024],[11585414,11746988],[11747378,11900544],[11900934,12074288],[12074678,12215259],[12215649,12401110],[12401500,12612115],[12612505,12776973],[12777363,12958953],[12959343,13131182],[13131572,13314021],[13314411,13430997],[13431387,13609747],[13610137,13769093],[13769483,13957324],[13957714,14134060],[14134450,14294473],[14294863,14435835],[14436225,14626879],[14627269,14789471],[14789861,14928356],[14928746,15072903],[15073293,15233374],[15233764,15384014],[15384404,15564492],[15564882,15732599],[15732989,15898603],[15898993,16051311],[16051701,16225392],[16225782,16400905],[16401295,16584253],[16584643,16760776],[16761166,16924268],[16924658,17098952],[17099342,17254816],[17255206,17415987],[17416377,17591030],[17591420,17746607],[17746997,17860474],[17860864,18002993],[18003383,18171306],[18171696,18335421],[18335811,18497884],[18498274,18647573],[18647963,18818876],[18819266,18995976],[18996366,19188606],[19188996,19372847],[19373237,19535128],[19535518,19715385],[19715775,19892546],[19892936,20063294],[20063684,20214308],[20214698,20377886],[20378276,20541630],[20542020,20698038],[20698428,20857542],[20857932,21025051],[21025441,21182300],[21182690,21347215],[21347605,21500267],[21500657,21662331],[21662721,21787494],[21787884,21905181],[21905571,22049848],[22050238,22184951],[22185341,22320576],[22320966,22481443],[22481833,22652339],[22652729,22844886],[22845276,23046408],[23046798,23254028],[23254418,23449766],[23450156,23607542],[23607932,23779822],[23780212,23936778],[23937168,24116599],[24116989,24285332],[24285722,24469495],[24469885,24624668],[24625058,24789306],[24789696,24934587],[24934977,25070923],[25071313,25224654],[25225044,25384954],[25385344,25543185],[25543575,25712908],[25713298,25872365],[25872755,26072887],[26073277,26227233],[26227623,26355501],[26355891,26518540],[26518930,26680415],[26680805,26851984],[26852374,27019481],[27019871,27131215],[27131605,27285284],[27285674,27467310],[27467700,27652606],[27652996,27783703],[27784093,27964870],[27965260,28120128],[28120518,28282520],[28282910,28456581],[28456971,28633892],[28634282,28795246],[28795636,28939476],[28939866,29086670],[29087060,29267446],[29267836,29431341],[29431731,29568066],[29568456,29723032],[29723422,29885974],[29886364,29997246],[29997636,30154404],[30154794,30297654],[30298044,30491610],[30492000,30674340],[30674730,30876288],[30876678,31036371],[31036761,31215223],[31215613,31399910],[31400300,31595762],[31596152,31731982],[31732372,31897262],[31897652,32067787],[32068177,32235520],[32235910,32418025],[32418415,32575417],[32575807,32770086],[32770476,32947546],[32947936,33111021],[33111411,33258859],[33259249,33401989],[33402379,33537705],[33538095,33725752],[33726142,33881764],[33882154,34036435],[34036825,34194311],[34194701,34309355],[34309745,34434953],[34435343,34552375],[34552764,34640135],[34640525,34812392],[34812782,34984089],[34984479,35152030],[35152420,35318640],[35319030,35501179],[35501569,35682060],[35682450,35866563],[35866953,36052642],[36053032,36204010],[36204399,36284132],[36284521,36366282]],buchSize=36379872;
@@ -302,7 +445,7 @@ prevPage.onclick=()=>goPage(now-1);nextPage.onclick=()=>goPage(now+1)
 pageNum.onchange=()=>goPage(Number(pageNum.value))
 reader.onkeydown=e=>{if(e.target===pageNum)return;if(e.key==='ArrowRight')goPage(now+1);if(e.key==='ArrowLeft')goPage(now-1)}
 zoomPage.onclick=()=>zoomPage.textContent=sheet.classList.toggle('zoomed')?'−':'＋'
-const layers=[towns,creatures,characters,[],landscape]
+const layers=[towns,creatures,characters,plants,landscape,gates,sites]
 function showEntry(item,i,cat){
  const [,u,v,title,sub,pages,note,id]=item
  const d=dialogBook
@@ -316,7 +459,14 @@ function showEntry(item,i,cat){
  q('.excerpt').textContent=note
  const plan=q('.plan'),art=cat===0&&i>0&&i<13
  const frame=frames.indexOf(id||(cat===0&&i===0?'67':''))
- if(frame>=0){
+ if(typeof id==='number'){
+ plan.style.background='url(bildtafel-6.webp) '+((id%4)*100/3)+'% '+(Math.floor(id/4)*100/3)+'% / 400% 400% no-repeat'
+ q('.credit').textContent='Illustration nach Buchvorlage · Zum Vergrößern anklicken'
+ }else if(['grau','karn','walf','licht','park','ymir','gruft'].includes(id)){
+ plan.style.background='url('+id+'.webp) center / contain no-repeat #24190f'
+ plan.style.aspectRatio=id==='karn'?'1':id==='ymir'?'1.9':'1.4'
+ q('.credit').textContent='Buchillustration · Zum Vergrößern anklicken'
+ }else if(frame>=0){
  const number=paintings.indexOf(id)
  function showOriginal(){
  plan.style.background='url(bestiarium.webp) '+((frame%9)*100/8)+'% '+(Math.floor(frame/9)*100/(Math.ceil(frames.length/9)-1))+'% / 900% '+Math.ceil(frames.length/9)*100+'%'
@@ -349,7 +499,27 @@ function showEntry(item,i,cat){
  }
  plan.onclick=()=>{d.classList.toggle('large');d.scrollTop=0}
  const el=q('.source')
+ const ab=pages.filter(n=>n<0)
+ q('article small').textContent=(pages.some(n=>n>0)?'Grundbuch':'')+(ab.length?(pages.some(n=>n>0)?' + ':'')+'Ära der Pforten · Abenteuer '+(ab[0]>-69?1:ab[0]>-137?2:ab[0]>-184?3:4):'')+' · Lage ungefähr'
+ if(item.other){
+ const jump=document.createElement('button')
+ jump.textContent='Gegenseite auf der Karte ansehen ›'
+ jump.onclick=()=>{const target=gates.find(g=>g!==item&&g.other&&g[0]===item.other[0]&&g[1]===item.other[1]&&g[2]===item.other[2]&&g[5]===pages);if(!target)return;d.close();w=target[0];adding=false;home();render();const pin=[...map.querySelectorAll('.portal')].find(p=>p.getAttribute('aria-label')===target[3]);pin?.classList.add('lit');pin?.focus({preventScroll:true});pin?.animate([{opacity:0},{opacity:1}],{duration:500,iterations:5})}
+ el.append(jump)
+ }
+ if(ab.length){
+ const extra=document.createElement('details')
+ extra.innerHTML='<summary>Abenteuerseiten · Spoiler möglich</summary><p>Eigene PDF „Ära der Pforten“ auswählen. Die Datei bleibt in deinem Browser.</p>'
+ const pick=document.createElement('input');pick.type='file';pick.accept='.pdf'
+ const links=document.createElement('div')
+ function fill(){links.replaceChildren();for(const n of ab){const a=document.createElement(adventureURL?'a':'span');a.textContent='Ära der Pforten · PDF '+(-n);if(adventureURL){a.href=adventureURL+'#page='+(-n);a.target='_blank'}links.append(a)}}
+ pick.onchange=()=>{if(pick.files[0]){adventureURL=URL.createObjectURL(pick.files[0]);fill()}}
+ extra.append(pick,links);fill();el.append(extra)
+ if(ab.every(n=>n===-17||n===-18||n===-19)||cat===0||cat===5||pages.some(n=>n>0))extra.open=true
+ else{const reveal=document.createElement('details');reveal.innerHTML='<summary>Abenteuerbeschreibung aufdecken</summary>';q('article').insertBefore(reveal,q('.excerpt'));reveal.append(q('.excerpt'))}
+ }
  for(const n of pages){
+ if(n<0)continue
  const a=document.createElement('a')
  a.href=pdfPath+'#page='+n;a.target='_blank';a.rel='noopener'
  a.textContent='Buchseite '+(n-1)+' öffnen · PDF '+n+' ›'
@@ -362,7 +532,7 @@ function populate(){
  const lists=document.getElementById('cityList')
  lists.replaceChildren()
  const occupied=[]
- for(let cat of [0,1,2,4]){
+ for(let cat of [5,0,1,2,3,4,6]){
  if(!activeLayers.has(cat))continue
  const collection=layers[cat]
  const items=collection.filter(p=>p[0]===w)
@@ -373,7 +543,7 @@ function populate(){
  items.forEach(item=>{
  const i=collection.indexOf(item),[,u,v,title]=item
  const b=document.createElement('button'),entry=document.createElement('button')
- b.className='pin '+['city','beast','person','','terrain'][cat]
+ b.className='pin '+['city','beast','person','plant','terrain','portal','site'][cat]
  let px=u,py=v
  for(let k=1;k<240&&(py<4||py>95||px<3||px>97||occupied.some(([a,c])=>Math.hypot((px-a)*1.78,py-c)<5.9));k++){
  px=u+Math.sqrt(k)*1.9*Math.sin(k*2.4);py=v+Math.sqrt(k)*3.4*Math.cos(k*2.4)
@@ -391,7 +561,9 @@ function populate(){
  }
 }
 
-const ext=".webp",svgs=["data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3NjgwIiBoZWlnaHQ9IjQzMjAiIHZpZXdCb3g9IjAgMCAxMDAwIDU2Mi41Ij4KPGcgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZpbGw9IiNmZmYxY2QiIHN0cm9rZT0iIzIxMWMxNyIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBwYWludC1vcmRlcj0ic3Ryb2tlIGZpbGwiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXdlaWdodD0iYm9sZCIgbGV0dGVyLXNwYWNpbmc9IjEiIGZvbnQtc2l6ZT0iMzAiPgo8dGV4dCB4PSIyMiUiIHk9IjU4JSI+TWl0dGVsYWx0ZXI8L3RleHQ+Cjx0ZXh0IHg9Ijc2JSIgeT0iNDAlIj5TYW11cmFpPC90ZXh0Pgo8L2c+PC9zdmc+","data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3NjgwIiBoZWlnaHQ9IjQzMjAiIHZpZXdCb3g9IjAgMCAxMDAwIDU2Mi41Ij4KPGcgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZpbGw9IiNmZmYxY2QiIHN0cm9rZT0iIzIxMWMxNyIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBwYWludC1vcmRlcj0ic3Ryb2tlIGZpbGwiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXdlaWdodD0iYm9sZCIgbGV0dGVyLXNwYWNpbmc9IjEiIGZvbnQtc2l6ZT0iMjEiPgo8dGV4dCB4PSIzOSUiIHk9IjklIj5WaWtpbmdzPC90ZXh0Pgo8dGV4dCB4PSIyNyUiIHk9IjI0JSI+T3JrbGFuZGU8L3RleHQ+Cjx0ZXh0IHg9Ijc4JSIgeT0iMTMlIj5TY2huZWUgdW5kIEVpczwvdGV4dD4KPHRleHQgeD0iOSUiIHk9IjQ0JSI+U3VtcGY8L3RleHQ+Cjx0ZXh0IHg9IjM3JSIgeT0iNDQlIj5GYXJ5czwvdGV4dD4KPHRleHQgeD0iNjMlIiB5PSIzNiUiPkVsZmVuPC90ZXh0Pgo8dGV4dCB4PSI5MSUiIHk9IjUzJSI+U3VtcGY8L3RleHQ+Cjx0ZXh0IHg9IjIzJSIgeT0iNjYlIj5EcmFjaGVuPC90ZXh0Pgo8dGV4dCB4PSI1NyUiIHk9IjcwJSI+WndlcmdlPC90ZXh0Pgo8dGV4dCB4PSIzMCUiIHk9Ijg5JSI+UGlyYXRlbjwvdGV4dD4KPHRleHQgeD0iNzklIiB5PSI3OSUiPkFzc2Fzc2luPC90ZXh0Pgo8L2c+PC9zdmc+","data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3NjgwIiBoZWlnaHQ9IjQzMjAiIHZpZXdCb3g9IjAgMCAxMDAwIDU2Mi41Ij4KPGcgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZpbGw9IiNmZmYxY2QiIHN0cm9rZT0iIzIxMWMxNyIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBwYWludC1vcmRlcj0ic3Ryb2tlIGZpbGwiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXdlaWdodD0iYm9sZCIgbGV0dGVyLXNwYWNpbmc9IjEiIGZvbnQtc2l6ZT0iMjMiPgo8dGV4dCB4PSIyNCUiIHk9IjEwJSI+VGV1ZmVsPC90ZXh0Pgo8dGV4dCB4PSI0OCUiIHk9IjE3JSI+Wm9tYmllPC90ZXh0Pgo8dGV4dCB4PSI4MiUiIHk9IjI3JSI+V2Vyd8O2bGZlPC90ZXh0Pgo8dGV4dCB4PSIyMSUiIHk9IjQyJSI+SGV4ZW4gSsOkZ2VyPC90ZXh0Pgo8dGV4dCB4PSI0MyUiIHk9IjUwJSI+R2Vpc3RlcjwvdGV4dD4KPHRleHQgeD0iMTElIiB5PSI2OSUiPkhleGVuPC90ZXh0Pgo8dGV4dCB4PSI1MSUiIHk9Ijc5JSI+R2FyZ295bGU8L3RleHQ+Cjx0ZXh0IHg9Ijg0JSIgeT0iNzAlIj5WYW1waXJlPC90ZXh0Pgo8L2c+PC9zdmc+","data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3NjgwIiBoZWlnaHQ9IjQzMjAiIHZpZXdCb3g9IjAgMCAxMDAwIDU2Mi41Ij4KPGcgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZpbGw9IiNmZmYxY2QiIHN0cm9rZT0iIzIxMWMxNyIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBwYWludC1vcmRlcj0ic3Ryb2tlIGZpbGwiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXdlaWdodD0iYm9sZCIgbGV0dGVyLXNwYWNpbmc9IjEiIGZvbnQtc2l6ZT0iMjciPgo8dGV4dCB4PSIxOSUiIHk9IjUwJSI+TWVjaGFuaWtlcjwvdGV4dD4KPHRleHQgeD0iODIlIiB5PSI0OCUiPkVsZWt0cm9uaWtlcjwvdGV4dD4KPC9nPjwvc3ZnPg=="]
+let adventureURL=null
+
+const ext=".webp",svgs=["data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3NjgwIiBoZWlnaHQ9IjQzMjAiIHZpZXdCb3g9IjAgMCAxMDAwIDU2Mi41Ij4KPGcgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZpbGw9IiNmZmYxY2QiIHN0cm9rZT0iIzIxMWMxNyIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBwYWludC1vcmRlcj0ic3Ryb2tlIGZpbGwiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXdlaWdodD0iYm9sZCIgbGV0dGVyLXNwYWNpbmc9IjEiIGZvbnQtc2l6ZT0iMzAiPgo8dGV4dCB4PSIyMiUiIHk9IjU4JSI+TWl0dGVsYWx0ZXI8L3RleHQ+Cjx0ZXh0IHg9Ijc2JSIgeT0iNDAlIj5TYW11cmFpPC90ZXh0Pgo8L2c+PC9zdmc+","data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3NjgwIiBoZWlnaHQ9IjQzMjAiIHZpZXdCb3g9IjAgMCAxMDAwIDU2Mi41Ij4KPGcgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZpbGw9IiNmZmYxY2QiIHN0cm9rZT0iIzIxMWMxNyIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBwYWludC1vcmRlcj0ic3Ryb2tlIGZpbGwiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXdlaWdodD0iYm9sZCIgbGV0dGVyLXNwYWNpbmc9IjEiIGZvbnQtc2l6ZT0iMjEiPgo8dGV4dCB4PSIzOSUiIHk9IjklIj5WaWtpbmdzPC90ZXh0Pgo8dGV4dCB4PSIyNyUiIHk9IjI0JSI+T3JrbGFuZGU8L3RleHQ+Cjx0ZXh0IHg9Ijc4JSIgeT0iMTMlIj5TY2huZWUgdW5kIEVpczwvdGV4dD4KPHRleHQgeD0iOSUiIHk9IjQ0JSI+U3VtcGY8L3RleHQ+Cjx0ZXh0IHg9IjM3JSIgeT0iNDQlIj5GYXJ5czwvdGV4dD4KPHRleHQgeD0iNjMlIiB5PSIzNiUiPkVsZmVuPC90ZXh0Pgo8dGV4dCB4PSI5MSUiIHk9IjUzJSI+U3VtcGY8L3RleHQ+Cjx0ZXh0IHg9IjIzJSIgeT0iNjYlIj5EcmFjaGVuPC90ZXh0Pgo8dGV4dCB4PSI1NyUiIHk9IjcwJSI+WndlcmdlPC90ZXh0Pgo8dGV4dCB4PSIzMCUiIHk9Ijg5JSI+UGlyYXRlbjwvdGV4dD4KPHRleHQgeD0iNzklIiB5PSI3OSUiPkFzc2Fzc2luPC90ZXh0Pgo8L2c+PC9zdmc+","data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3NjgwIiBoZWlnaHQ9IjQzMjAiIHZpZXdCb3g9IjAgMCAxMDAwIDU2Mi41Ij4KPGcgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZpbGw9IiNmZmYxY2QiIHN0cm9rZT0iIzIxMWMxNyIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBwYWludC1vcmRlcj0ic3Ryb2tlIGZpbGwiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXdlaWdodD0iYm9sZCIgbGV0dGVyLXNwYWNpbmc9IjEiIGZvbnQtc2l6ZT0iMjMiPgo8dGV4dCB4PSIyNCUiIHk9IjEwJSI+VGV1ZmVsPC90ZXh0Pgo8dGV4dCB4PSI0OCUiIHk9IjE3JSI+Wm9tYmllPC90ZXh0Pgo8dGV4dCB4PSI4MiUiIHk9IjI3JSI+V2Vyd8O2bGZlPC90ZXh0Pgo8dGV4dCB4PSIyMSUiIHk9IjQyJSI+SGV4ZW4gSsOkZ2VyPC90ZXh0Pgo8dGV4dCB4PSI0MyUiIHk9IjUwJSI+R2Vpc3RlcjwvdGV4dD4KPHRleHQgeD0iMTElIiB5PSI2OSUiPkhleGVuPC90ZXh0Pgo8dGV4dCB4PSI1MSUiIHk9Ijc5JSI+R2FyZ295bGU8L3RleHQ+Cjx0ZXh0IHg9Ijg0JSIgeT0iNzAlIj5WYW1waXJlPC90ZXh0Pgo8L2c+PC9zdmc+","data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3NjgwIiBoZWlnaHQ9IjQzMjAiIHZpZXdCb3g9IjAgMCAxMDAwIDU2Mi41Ij4KPGcgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZpbGw9IiNmZmYxY2QiIHN0cm9rZT0iIzIxMWMxNyIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBwYWludC1vcmRlcj0ic3Ryb2tlIGZpbGwiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXdlaWdodD0iYm9sZCIgbGV0dGVyLXNwYWNpbmc9IjEiIGZvbnQtc2l6ZT0iMjciPgo8dGV4dCB4PSIxOSUiIHk9IjUwJSI+TWVjaGFuaWtlcjwvdGV4dD4KPHRleHQgeD0iODIlIiB5PSI0OCUiPkVsZWt0cm9uaWtlcjwvdGV4dD4KPC9nPjwvc3ZnPg==","data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAwIDkwMCI+PGcgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2ZmZjFjZSIgc3Ryb2tlPSIjMjkxZjE5IiBzdHJva2Utd2lkdGg9IjUiIHBhaW50LW9yZGVyPSJzdHJva2UiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhIiBmb250LXNpemU9IjI1Ij48dGV4dCB4PSIyODIiIHk9IjIzNiI+Tm9yZGFtZXJpa2E8L3RleHQ+PHRleHQgeD0iNDY1IiB5PSI2MDAiPlPDvGRhbWVyaWthPC90ZXh0Pjx0ZXh0IHg9IjgwOCIgeT0iMjEwIj5FdXJvcGE8L3RleHQ+PHRleHQgeD0iODIzIiB5PSI0NzAiPkFmcmlrYTwvdGV4dD48dGV4dCB4PSIxMTY2IiB5PSIyMTQiPkFzaWVuPC90ZXh0Pjx0ZXh0IHg9IjEzOTMiIHk9IjY1MCI+QXVzdHJhbGllbjwvdGV4dD48dGV4dCB4PSI4MjAiIHk9Ijg1MCI+QW50YXJrdGlzPC90ZXh0PjwvZz48L3N2Zz4="]
 let showNames=true
 try{showNames=localStorage.getItem('pforte-originalnamen')!=='aus'}catch{}
 function lettering(){
@@ -418,12 +590,12 @@ showNames=visible
 updateNames()
 try{localStorage.setItem('pforte-originalnamen',showNames?'an':'aus')}catch{}
 }
-const names=['Aevi','Varietat','Horror','Steampunk'], labels=['Aevi','Varietät','Requiem','Ferrum'], cats=['Städte','Kreaturen','Personen','Pflanzen','Natur & Landschaft'],icons=['♜','♞','♟','⚘','△'],colors=['#ffd580','#ff9381','#cca8ff','#99e39c','#8edfff']
+const names=['Aevi','Varietat','Horror','Steampunk','Erde'], labels=['Aevi','Varietät','Requiem','Ferrum','Erde'], cats=['Städte','Kreaturen','Personen','Pflanzen','Natur & Landschaft','Dunkle Pforten','Orte'],icons=['♜','♞','♟','⚘','△','Ω','⌂'],colors=['#ffd580','#ff9381','#cca8ff','#99e39c','#8edfff','#f6a0ef','#8ee5da']
 let data=[[],[],[],[]]
 const key='pforte-atlas-v1'
 try{data=JSON.parse(localStorage.getItem(key))||data}catch{}
-const activeLayers=new Set([0])
-let w=1,z=1,x=0,y=0,adding=false,current,drag
+data[4]??=[];const activeLayers=new Set([0,5])
+let w=0,z=1,x=0,y=0,adding=false,current,drag
 function buttons(el,list,active,fn){el.replaceChildren();list.forEach((s,i)=>{let b=document.createElement('button');b.textContent=s;b.classList.toggle('on',active===i);b.onclick=()=>fn(i);el.append(b)})}
 function render(){
 buttons(worlds,labels,w,i=>{w=i;adding=false;home();render()})
