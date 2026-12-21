@@ -1,10 +1,10 @@
-<!doctype html><html lang=de><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Die dunklen Pforten · Weltenatlas · v1.6</title><link rel="preload" href="Aevi.webp" fetchpriority="high" as="image">
+<!doctype html><html lang=de><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Die dunklen Pforten · Weltenatlas · v1.7</title><link rel="preload" href="Aevi.webp" fetchpriority="high" as="image">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#071317;color:#eee3c9;font:15px Georgia}header,nav,footer,#filters{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px}header{justify-content:space-between;padding:15px 4%;border-bottom:1px solid #94774666;background:#0d1b20}strong{font:22px Georgia;letter-spacing:3px;color:#edce8f}button,a,input,select,textarea{font:inherit;color:inherit;background:#102127;border:1px solid #8e815c66;padding:9px 14px;border-radius:5px;text-decoration:none}button,a{cursor:pointer}button:hover,a:hover,.on{background:#463921;border-color:#dbb978;color:#ffe1a3}#filters{padding:12px}#view{position:relative;width:min(100%,calc((100dvh - 185px)*1.7778));min-width:min(100%,640px);aspect-ratio:16/9;margin:auto;overflow:hidden;touch-action:none;outline:1px solid #ad8b54;cursor:grab}#map{position:absolute;inset:0;background-size:100% 100%;transform-origin:0 0}#view:after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 45px #0009;pointer-events:none}.pin{position:absolute;transform:translate(-50%,-50%) scale(var(--s));padding:0;background:none!important;border:none;color:var(--c);white-space:nowrap}.pin b{display:block;margin:auto;width:29px;line-height:27px;border:1px solid;border-radius:50%;background:#081619;box-shadow:0 2px 6px black;font:19px/27px Georgia}.pin span{position:absolute;top:31px;left:50%;transform:translateX(-50%);background:#031115e8;padding:3px 7px;border-radius:4px;color:#fff4d8;font-size:14px}.pin:hover{z-index:3;filter:brightness(1.4)}footer{padding:12px}small{color:#b4bfba;font:13px system-ui}dialog{background:#102127;color:inherit;border:1px solid #caac74;border-radius:10px;width:min(400px,95vw)}dialog::backdrop{background:#0009}input,select,textarea{width:100%;margin:5px 0 14px;background:#081619}textarea{height:100px}h2{color:#ebc783;margin-top:5px}@media(max-width:760px){header{justify-content:center}button,a{padding:7px;font-size:13px}.pin span{display:none}#view{aspect-ratio:1}#map{height:56.25%;top:22%}}
 #originalNames[hidden],#map.labelsOff .pin span{display:none!important}#textOptions{margin-top:8px}#textOptions button.on::before{content:"✓ "}#filters{padding:6px}header{justify-content:space-around}</style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="atlasEdge" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="1.25" result="blur"/><feComposite in="SourceGraphic" in2="blur" operator="arithmetic" k2="2.15" k3="-1.15"/></filter></svg><header><strong>♜ DIE DUNKLEN PFORTEN</strong><nav id="worlds"></nav><button id="add">＋ Eigene Markierung</button></header>
-<nav id="textOptions"><button id="namesToggle">Mit Beschriftung</button><button id="noNames">Keine Beschriftung</button></nav><div id="filters"></div><div id="layerInfo" role="status" style="text-align:center;color:#e3c592;font:13px system-ui"></div><nav id="cityList" aria-label="Aktive Kartenebenen"></nav><nav id="beastList" aria-label="Kreaturen und Völker"></nav><div id="view"><div id="map"></div></div>
-<footer><button id="minus">−</button><button id="reset">100 %</button><button id="plus">＋</button><small id="atlasStatus"></small><a href="../rollenspiele.html">Zurück zu den Rollenspielen</a><a id="download" download>Grundkarte 8K ↓</a><a id="layerDownload" download>Textebene ↓</a><a href="Dunkle-Pforten-Weltenatlas-v1.6.zip" download>Atlas v1.6 · ZIP ↓</a></footer>
+<nav id="textOptions"><button id="namesToggle">Mit Beschriftung</button><button id="noNames">Keine Beschriftung</button></nav><div id="filters"></div><main class="atlasLayout"><div id="view"><div id="map"></div></div><aside id="directory" aria-label="Kartenverzeichnis"><div id="layerInfo" role="status" style="text-align:center;color:#e3c592;font:13px system-ui"></div><nav id="cityList" aria-label="Aktive Kartenebenen"></nav><nav id="beastList" aria-label="Kreaturen und Völker"></nav></aside></main>
+<footer><button id="minus">−</button><button id="reset">100 %</button><button id="plus">＋</button><small id="atlasStatus"></small><a href="../rollenspiele.html">Zurück zu den Rollenspielen</a><a id="download" download>Grundkarte 8K ↓</a><a id="layerDownload" download>Textebene ↓</a><a href="Dunkle-Pforten-Weltenatlas-v1.7.zip" download>Atlas v1.7 · ZIP ↓</a></footer>
 <dialog id="box"><form id="edit"><h2 id="heading"></h2><label>Name<input id="titleField" required maxlength="45"></label><label>Kategorie<select id="typeField"></select></label><label>Beschreibung<textarea id="notes"></textarea></label><button>Speichern</button> <button type="button" id="cancel">Schließen</button> <button type="button" id="removeEntry">Löschen</button></form></dialog>
 <style>.pin.city b{background:#562821;border:2px solid #ffdc92;line-height:26px;box-shadow:0 0 0 2px #241a13,0 3px 8px #000b}
 .pin.city span{background:#2b1d16;border:1px solid #bb9356;font-size:13px}
@@ -77,6 +77,26 @@
 #cityList{max-height:17vh;overflow:auto}
 
 .sharpMap{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:url(#atlasEdge)}
+
+html{scrollbar-gutter:stable}
+#filters button:first-child{min-width:9em}
+#filters button[data-tick]::before{content:attr(data-tick);display:inline-block;width:1.15em}
+.atlasLayout{--side:clamp(218px,16vw,340px);--gap:16px;position:relative;margin:10px auto 0;width:min(calc(100% - 24px),max(640px,calc((100dvh - 252px)*1.77778)))}
+.atlasLayout #view{margin:0;width:100%;min-width:0}
+#directory{background:#0d2026;border:1px solid #846d47;border-radius:6px;overflow:auto;overscroll-behavior:contain;scrollbar-color:#ad895d #112228;max-height:34dvh;margin-top:12px}
+#directory:not(:has(#cityList:not(:empty),#layerInfo:not(:empty))){display:none}
+#layerInfo:not(:empty){padding:12px}
+#directory #cityList:not(:empty){display:flex;flex-flow:column nowrap;align-items:stretch;justify-content:flex-start;max-height:none;overflow:visible;margin:0;border:0;padding:0 10px 10px;gap:5px}
+#directory #cityList small{background:#102127;position:sticky;top:0;padding:13px 5px 10px;letter-spacing:.04em;font:600 14px Georgia;margin:0;border-bottom:1px solid #ac855977;z-index:1}
+#directory #cityList button{text-align:left;font-size:15px;line-height:1.25;padding:8px 11px;overflow-wrap:anywhere}
+#directory #cityList button:is(:hover,:focus-visible){background:#463921;color:#fff4d1}
+@media(min-width:940px){
+.atlasLayout{width:min(calc(100% - var(--side) - var(--gap) - 32px),max(640px,calc((100dvh - 252px)*1.77778)))}
+.atlasLayout{margin-left:clamp(16px,calc(50% - max(320px,(100dvh - 252px)*.88889)),calc(100% - var(--side) - var(--gap) - 16px - max(640px,(100dvh - 252px)*1.77778)));margin-right:auto;left:0}
+#directory{position:absolute;left:calc(100% + var(--gap));width:var(--side);top:0;bottom:0;max-height:none;margin:0}
+}
+@media(max-width:939px){#directory #cityList:not(:empty){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}#directory #cityList small{grid-column:1/-1}}
+#filters button{line-height:1.35;white-space:nowrap}
 </style><dialog id="cityDialog" aria-label="Eintrag im Weltenatlas"></dialog><script>
 const towns=[
 [0,9,47,'Esrael','Hafenstadt',[66,67],'Von den Kais gelangen Gewürze, Wein und Kakao ins Landesinnere. Über der Ostseite thront das Schloss, am Westufer residiert der Bischof.'],
@@ -571,7 +591,7 @@ function showEntry(item,i,cat){
 }
 function populate(){
  const lists=document.getElementById('cityList')
- lists.replaceChildren()
+ lists.replaceChildren();lists.scrollTop=0;lists.parentElement.scrollTop=0
  const occupied=[]
  for(let cat of [5,0,1,2,3,4,6]){
  if(!activeLayers.has(cat))continue
@@ -579,7 +599,7 @@ function populate(){
  const items=collection.filter(p=>p[0]===w)
  if(!items.length)continue
  const hint=document.createElement('small')
- hint.textContent=cats[cat]+' · '+items.length
+ hint.style.color=colors[cat];hint.textContent=icons[cat]+'  '+cats[cat]+' · '+items.length
  lists.append(hint)
  items.forEach(item=>{
  const i=collection.indexOf(item),[,u,v,title]=item
@@ -652,7 +672,7 @@ Array.from(filters.children).forEach((b,i)=>{
  const on=i===0?allOn:activeLayers.has(i-1)
  b.classList.toggle('on',on)
  b.setAttribute('aria-pressed',String(on))
- if(i)b.textContent=(on?'✓ ':'○ ')+b.textContent
+ if(i)b.dataset.tick=on?'✓':'○'
 })
 download.href=names[w]+ext
 map.replaceChildren();addBase();lettering()
@@ -660,7 +680,7 @@ for(let p of data[w]){if(p.sample)continue;if(!activeLayers.has(p.c))continue
 let b=document.createElement('button');b.className='pin';b.style.cssText='left:'+p.x+'%;top:'+p.y+'%;--c:'+colors[p.c];b.innerHTML='<b>'+icons[p.c]+'</b><span></span>';b.lastChild.textContent=p.name;b.title=p.name;b.onclick=()=>openPoint(p);map.append(b)}
 populate()
 const empty=[...activeLayers].filter(i=>!layers[i].some(p=>p[0]===w)&&!data[w].some(p=>p.c===i&&!p.sample))
-layerInfo.textContent=!activeLayers.size?'Alle Kategorien ausgeblendet':empty.length?'Keine Einträge auf dieser Welt für '+empty.map(i=>cats[i]).join(', ')+'. Über „Eigene Markierung“ kannst du Einträge ergänzen.':''
+layerInfo.textContent=!activeLayers.size?'':empty.length?'Keine Einträge auf dieser Welt für '+empty.map(i=>cats[i]).join(', ')+'. Über „Eigene Markierung“ kannst du Einträge ergänzen.':''
 atlasStatus.textContent=adding?'Position auf der Karte anklicken':map.querySelectorAll(".pin").length+' Einträge · Ziehen zum Verschieben'
 add.textContent=adding?'Abbrechen':'＋ Eigene Markierung';view.style.cursor=adding?'crosshair':'grab'}
 function transform(){let a=map.offsetWidth*(z-1),b=map.offsetHeight*(z-1);x=Math.max(-a,Math.min(0,x));y=Math.max(-b,Math.min(0,y));map.style.transform='translate('+x+'px,'+y+'px) scale('+z+')';map.style.setProperty('--s',1/z);reset.textContent=Math.round(z*100)+' %'}
