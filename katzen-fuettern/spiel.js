@@ -40,7 +40,13 @@ function play(kind){
 }
 function note(t){clearTimeout(timer);$('note').textContent=t;$('note').hidden=false;timer=setTimeout(()=>$('note').hidden=true,2100)}
 function animate(m,ms){anim=m;until=Date.now()+ms;refresh()}
+const petDuration=2800
+let reaction=0,petStage='kit',requestNo=0
+function warmup(){
+ if(current())loadReactions(schedule(current(),Date.now()).grown?'adult':'kit')
+}
 function state(cat,s,now){
+ if(anim==='pet'&&now<until)return 'pet'
  if(cat.score>=100)return 'family'
  if(now<until)return anim
  if(s.hungry)return 'hungry'
@@ -60,16 +66,20 @@ function refresh(){
  $('take').hidden=m!=='mouse'
  $('take').textContent='🐭 Maus einsammeln'+(cat.pending>1?' ('+cat.pending+')':'')
  $('feed').textContent=win?'Nächste Katze':m==='eat'?'Guten Appetit!':s.hungry&&!s.due?'Snack geben':'Katze füttern'
- $('status').textContent=win?'100 Mäuse! Schau, hier sind meine fünf Babys.':m==='eat'?'Mmmh, das schmeckt!':m==='mouse'?'Für dich! Tippe auf die Maus im Maul.':m==='pet'?'Schnurrr … das tut gut.':s.hungry?(s.due?'Miau! Zeit für mein Futter.':'Miau! Hast du einen Snack für mich?'):'Satt und zufrieden. Nächstes Futter ab '+s.next+'.'
+ $('status').textContent=win?'100 Mäuse! Schau, hier sind meine fünf Babys.':m==='eat'?'Mmmh, das schmeckt!':m==='mouse'?'Für dich! Tippe auf die Maus im Maul.':m==='pet'?reactions[reaction].msg:s.hungry?(s.due?'Miau! Zeit für mein Futter.':'Miau! Hast du einen Snack für mich?'):'Satt und zufrieden. Nächstes Futter ab '+s.next+'.'
  $('foot').textContent=win?'Familie im Katzenalbum gespeichert':s.ready?'Heute gebracht · '+(cat.date===s.date?cat.earned:0)+' / 4 Mäuse':s.grown?'Nach 5 Tagen beginnt die Mäusejagd.':'Nach 4 Tagen erwachsen · Nach 5 Tagen auf Mäusejagd'
  if(m==='hungry'&&now>=soundAt)play('hungry')
 }
-function stroke(){
+async function stroke(){
  const cat=current()
  if(!cat||Date.now()<until&&anim==='eat')return
- if(cat.score===100){note('Fünf kleine Glückspfoten ♥');play('happy');return}
- if(schedule(cat,Date.now()).hungry){note('Ich brauche erst etwas Futter.');play('hungry');return}
- animate('pet',2300);play('happy')
+ const seq=++requestNo
+ const stage=schedule(cat,Date.now()).grown?'adult':'kit'
+ const ready=await loadReactions(stage)
+ if(seq!==requestNo||cat!==current()||$('album').open||$('rules').open||anim==='eat'&&Date.now()<until)return
+ if(!ready.every(Boolean)){note('Bilder laden … bitte erneut tippen.');return}
+ reaction=nextReaction(cat,stage);petStage=stage;save()
+ animate('pet',petDuration);play('happy')
 }
 function collect(){
  let cat=current();if(!cat||state(cat,schedule(cat,Date.now()),Date.now())!=='mouse')return
@@ -82,7 +92,7 @@ $('feed').onclick=()=>{
  const cat=current(),now=Date.now()
  if(!cat||cat.score===100){album();return}
  if(now<until&&anim==='eat')return
- if(!serve(cat,now)){note('Schon satt · Futter ab '+schedule(cat,now).next);return}
+ requestNo++;if(!serve(cat,now)){note('Schon satt · Futter ab '+schedule(cat,now).next);return}
  save();animate('eat',3500);play('happy')
 }
 $('sound').onclick=()=>{
@@ -115,7 +125,7 @@ $('close').onclick=()=>$('album').close()
 $('choose').onclick=()=>{
  db.active=pick
  if(!current())db.pets[pick]={start:Date.now(),last:0,mask:0,date:'',score:0,pending:0,earned:0}
- save();until=0;soundAt=0;$('album').close();$('note').hidden=true;refresh()
+ save();until=0;soundAt=0;warmup();$('album').close();$('note').hidden=true;refresh()
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden)hush();else refresh()})
 window.addEventListener('storage',e=>{if(e.key===key&&e.newValue){db=JSON.parse(e.newValue);until=0;refresh()}})
@@ -125,11 +135,14 @@ function frame(t){
  const cat=current(),now=Date.now(),s=cat?schedule(cat,now):null
  const m=cat?state(cat,s,now):'idle'
  const g=cat?Math.min(1,s.age/(day*4)):0
- art($('pet').getContext('2d'),db.active??0,g,m,t*.001*(m==='eat'?4.8:m==='hungry'?3.3:2.1))
+ if(m==='pet'){
+ const progress=Math.max(0,1-(until-now)/petDuration)
+ art($('pet').getContext('2d'),db.active,petStage==='adult'?1:Math.min(g,.999),m,progress*Math.PI*2,false,reaction)
+ }else art($('pet').getContext('2d'),db.active??0,g,m,t*.001*(m==='eat'?4.8:m==='hungry'?3.3:2.1))
  lastFrame=t
  }
  requestAnimationFrame(frame)
 }
-if(!current())album();else refresh()
+if(!current())album();else {refresh();warmup()}
 setInterval(refresh,450);requestAnimationFrame(frame)
 

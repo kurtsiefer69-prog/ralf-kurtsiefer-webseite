@@ -7,15 +7,62 @@ const loaded=Promise.all(Object.keys(rows).map(name=>new Promise(resolve=>{
  img.onerror=()=>resolve()
  img.src=name+'.webp'
 })))
-function art(c,id,age,mode,t=0,portrait=false){
+const reactions=[
+ {msg:'Schnurrr … genau unter dem Kinn!',frames:[[0,-1],[.12,2],[.29,0],[.76,2],[.9,-1]]},
+ {msg:'Gib mir fünf!',frames:[[0,-1],[.14,1],[.45,-1],[.61,1],[.9,-1]]},
+ {msg:'Oh ja, hinter den Ohren!',frames:[[0,-1],[.15,2],[.41,0],[.58,2],[.9,-1]]},
+ {msg:'Ein Küsschen für dich!',frames:[[0,-1],[.11,2],[.32,3],[.49,-1],[.64,3],[.84,0]]},
+ {msg:'Erst mal ausgiebig strecken …',frames:[[0,-1],[.12,0],[.31,4],[.86,0]]}
+]
+const pendingImages={}
+const poseCuts={
+ adult0:[280,554,835,1110],adult1:[277,552,834,1107],adult2:[277,554,832,1107],adult3:[277,553,835,1110],adult4:[286,564,843,1129],
+ kit0:[270,546,822,1097],kit1:[272,548,824,1100],kit2:[275,557,836,1118],kit3:[270,546,822,1097],kit4:[282,554,832,1104]
+}
+function loadReactions(stage){
+ return Promise.all(reactions.map((_,n)=>{
+  const key=stage+n
+  if(atlas[key])return true
+  if(!pendingImages[key])pendingImages[key]=new Promise(resolve=>{
+    const img=new Image()
+    img.onload=()=>{atlas[key]=img;resolve(true)}
+    img.onerror=()=>{delete pendingImages[key];resolve(false)}
+    img.src=key+'.webp'
+  })
+  return pendingImages[key]
+ }))
+}
+function nextReaction(cat,stage){
+ if(!cat.strokes)cat.strokes={}
+ let history=cat.strokes[stage]||(cat.strokes[stage]={bag:[],last:-1})
+ if(!history.bag.length){
+  let ids=reactions.map((_,i)=>i)
+  while(ids.length){
+   let choices=ids.filter(i=>history.bag.length||i!==history.last)
+   const pick=choices[Math.floor(Math.random()*choices.length)]
+   history.bag.push(pick);ids.splice(ids.indexOf(pick),1)
+  }
+ }
+ history.last=history.bag.shift()
+ return history.last
+}
+
+function art(c,id,age,mode,t=0,portrait=false,reaction=0){
  const w=c.canvas.width,h=c.canvas.height
  c.setTransform(w/400,0,0,h/400,0,0);c.clearRect(0,0,400,400)
  const phase=(t/(Math.PI*2))%1
  function sprite(key,i,x,y,size,shade=true){
   if(!atlas[key])key='kit'
   if(!atlas[key])return
-  const img=atlas[key],col=i%4,row=i>>2,X=cols[key],Y=rows[key]
+  const img=atlas[key],col=i%4,row=i>>2,X=cols[key]||cols[main],Y=rows[key]||rows[main]
   let a=X[col],b=Y[row],r=X[col+1],d=Y[row+1]
+  if(poseCuts[key]){
+   const by=[0,...poseCuts[key],1402],bx=key==='kit4'?[0,288,560,835,1122]:[0,276,550,830,1122]
+   a=bx[col];r=bx[col+1];b=by[row];d=by[row+1]
+   if(key==='kit4'||key==='adult4'){a=[0,286,560,835][col];r=[286,560,835,1122][col]}
+   if(key==='adult2'&&col===1&&row===3)d=1103
+   if(key==='adult2'&&col===1&&row===4)b=1103
+  }
   if(key==='eat'&&col===1&&row===4)a=255
   if(key==='kit'&&row===4)b=1097
   if(key==='meow'&&row===4&&col===1)b=1091
@@ -41,6 +88,21 @@ function art(c,id,age,mode,t=0,portrait=false){
  }
  if(portrait){sprite('kit',id,194,385,353,false);return}
  let main=age<1?'kit':'adult',size=198+77*age
+ if(mode==='pet'){
+ const frames=reactions[reaction].frames
+ let k=-1
+ for(const [at,n] of frames)if(phase>=at)k=n
+ const key=k<0||!atlas[main+k]?main:main+k
+ sprite(key,id,200,334,size)
+ for(let j=0;j<4;j++){
+  const f=(phase*1.6+j/4)%1
+  c.globalAlpha=Math.sin(f*Math.PI)*Math.min(1,phase*9,(1-phase)*10)
+  const side=j%2?1:-1
+  heart(200+side*(size*.42+8+Math.sin(7*f+j)*12),285-size*.15-128*f,.45+f*.42)
+ }
+ c.globalAlpha=1
+ return
+ }
  if(mode==='family'){
  sprite('adult',id,200,291,226)
  for(let j=0;j<5;j++){
