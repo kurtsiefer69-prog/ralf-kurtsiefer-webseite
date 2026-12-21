@@ -1,0 +1,274 @@
+<!doctype html><html lang=de><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Die dunklen Pforten · Weltenatlas</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#071317;color:#eee3c9;font:15px Georgia}header,nav,footer,#filters{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px}header{justify-content:space-between;padding:15px 4%;border-bottom:1px solid #94774666;background:#0d1b20}strong{font:22px Georgia;letter-spacing:3px;color:#edce8f}button,a,input,select,textarea{font:inherit;color:inherit;background:#102127;border:1px solid #8e815c66;padding:9px 14px;border-radius:5px;text-decoration:none}button,a{cursor:pointer}button:hover,a:hover,.on{background:#463921;border-color:#dbb978;color:#ffe1a3}#filters{padding:12px}#view{position:relative;width:min(100%,calc((100dvh - 185px)*1.7778));min-width:min(100%,640px);aspect-ratio:16/9;margin:auto;overflow:hidden;touch-action:none;outline:1px solid #ad8b54;cursor:grab}#map{position:absolute;inset:0;background-size:100% 100%;transform-origin:0 0}#view:after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 45px #0009;pointer-events:none}.pin{position:absolute;transform:translate(-50%,-50%) scale(var(--s));padding:0;background:none!important;border:none;color:var(--c);white-space:nowrap}.pin b{display:block;margin:auto;width:29px;line-height:27px;border:1px solid;border-radius:50%;background:#081619;box-shadow:0 2px 6px black;font:19px/27px Georgia}.pin span{position:absolute;top:31px;left:50%;transform:translateX(-50%);background:#031115e8;padding:3px 7px;border-radius:4px;color:#fff4d8;font-size:14px}.pin:hover{z-index:3;filter:brightness(1.4)}footer{padding:12px}small{color:#b4bfba;font:13px system-ui}dialog{background:#102127;color:inherit;border:1px solid #caac74;border-radius:10px;width:min(400px,95vw)}dialog::backdrop{background:#0009}input,select,textarea{width:100%;margin:5px 0 14px;background:#081619}textarea{height:100px}h2{color:#ebc783;margin-top:5px}@media(max-width:760px){header{justify-content:center}button,a{padding:7px;font-size:13px}.pin span{display:none}#view{aspect-ratio:1}#map{height:56.25%;top:22%}}
+#originalNames[hidden],#map.labelsOff .pin span{display:none!important}#textOptions{margin-top:8px}#textOptions button.on::before{content:"✓ "}#filters{padding:6px}header{justify-content:space-around}</style>
+<header><strong>♜ DIE DUNKLEN PFORTEN</strong><nav id="worlds"></nav><button id="add">＋ Eigene Markierung</button></header>
+<nav id="textOptions"><button id="namesToggle">Mit Beschriftung</button><button id="noNames">Keine Beschriftung</button></nav><div id="filters"></div><div id="layerInfo" role="status" style="text-align:center;color:#e3c592;font:13px system-ui"></div><nav id="cityList" aria-label="Städte auf diesem Planeten"></nav><nav id="beastList" aria-label="Kreaturen und Völker"></nav><div id="view"><div id="map"></div></div>
+<footer><button id="minus">−</button><button id="reset">100 %</button><button id="plus">＋</button><small id="atlasStatus"></small><a href="../rollenspiele.html">Zurück zu den Rollenspielen</a><a id="download" download>Grundkarte 8K ↓</a><a id="layerDownload" download>Textebene ↓</a></footer>
+<dialog id="box"><form id="edit"><h2 id="heading"></h2><label>Name<input id="titleField" required maxlength="45"></label><label>Kategorie<select id="typeField"></select></label><label>Beschreibung<textarea id="notes"></textarea></label><button>Speichern</button> <button type="button" id="cancel">Schließen</button> <button type="button" id="removeEntry">Löschen</button></form></dialog>
+<style>.pin.city b{background:#562821;border:2px solid #ffdc92;line-height:26px;box-shadow:0 0 0 2px #241a13,0 3px 8px #000b}
+.pin.city span{background:#2b1d16;border:1px solid #bb9356;font-size:13px}
+.pin.city:hover b,.pin.city:focus b{background:#915428}
+#cityDialog{padding:0;width:min(940px,95vw);max-height:92dvh;border:1px solid #cfa767;box-shadow:0 18px 90px #000b;background:radial-gradient(ellipse at top left,#214248,#09191e 70%)}
+#cityDialog::backdrop{background:#030b10bb;backdrop-filter:blur(4px)}
+.folio{display:grid;grid-template-columns:1fr 1fr}
+.folio>*{min-width:0;padding:34px 28px}
+.folio small,.note{font:12px/1.6 system-ui;color:#d5b882;letter-spacing:.6px}
+.folio h2{font-size:clamp(27px,3vw,39px);margin:8px 0}
+.folio h3{font-size:25px;margin:9px 0 18px}
+.folio p{line-height:1.55}
+.folio article{background:linear-gradient(125deg,#fff3d4,#e2c99e);color:#322417}
+.folio article small{color:#78562f}
+.folio nav{justify-content:flex-start}
+.folio nav button,.folio a{font:13px system-ui;border-color:#967048;background:transparent;color:#493117;padding:7px 10px}
+.folio nav .on,.folio a:hover{color:#fff3d4;background:#563921}
+.excerpt{max-height:44vh;overflow:auto;padding-right:10px;font-size:17px;white-space:pre-line}
+.excerpt:first-letter{font-size:2em;color:#803d24}
+.plan{display:block;width:100%;aspect-ratio:1;cursor:zoom-in;border:1px solid #b6945f;padding:0;margin:16px 0 8px}
+.dismiss{position:sticky;float:right;top:8px;margin:8px 8px -50px -52px;z-index:5;font:24px/1 system-ui;padding:6px 10px}
+.large .folio{display:block}.large article,.large section p{display:none}.large .plan{cursor:zoom-out;max-width:76vh;margin:auto}
+@media(max-width:720px){.folio{display:block}.folio>*{padding:26px 18px}.pin.city b{font-size:15px;line-height:20px;width:24px}}
+.pin.city.above span{top:auto;bottom:32px}@media(min-width:1000px) and (max-width:1450px){header{padding:10px 1.5%}header button{padding:8px;font-size:14px}header strong{font-size:18px;letter-spacing:2px}}
+#cityList:not(:empty){padding:6px 12px 12px;background:#102127;margin-bottom:10px;border-bottom:1px solid #876c40}#cityList button{color:#ffe1a3;background:#36291d;border-color:#967048}#cityList button:hover{background:#634828}#cityList small{margin-right:8px}
+#beastList:not(:empty){padding:8px;background:#172329;gap:5px;border-bottom:1px solid #826646}
+#beastList button,#beastList a{padding:5px 9px;color:#ffd2ad;font-size:14px}
+.pin.beast b{background:#40252b;border:2px solid #ffbc92}
+.pin.beast:hover,.pin.beast:focus{z-index:10}
+.folio a{display:inline-block;margin:8px 0}
+.plan.beastPage{aspect-ratio:0.71;max-height:42vh}
+.large .plan.beastPage{max-height:none}
+.plan{position:relative}
+.source{display:grid;gap:8px;border-top:1px solid #ac8559;padding-top:14px}
+.source a,.source span{display:block;margin:0;padding:8px;background:#573821;color:#fff2cf;border-radius:4px;text-align:center}
+.source p{font:14px/1.5 system-ui;margin:0}.source input{color:#fff;font-size:13px}
+#cityList:not(:empty),#beastList:not(:empty){padding:6px;max-height:105px;overflow:auto}
+#cityList button,#beastList button{padding:5px 8px;font-size:14px}
+#view{width:min(100%,calc((100dvh - 274px)*1.7778))}
+#map .pin span{font-size:12px;pointer-events:none}
+#map:has(.pin:nth-child(10)) .pin:not(:hover):not(:focus) span{display:none}
+.pin:focus{z-index:20}
+@media(max-width:760px){#view{aspect-ratio:16/9}#map{height:100%;top:0}.pin b,.pin.city b{font-size:14px;width:20px;line-height:18px}#map .pin{transform:translate(-50%,-50%) scale(var(--s)) scale(.83)}}
+</style><dialog id="cityDialog" aria-label="Stadtatlas"></dialog><script>
+const towns=[
+[0,9,47,'Esrael','Hafenstadt',[66,67],'Von den Kais gelangen Gewürze, Wein und Kakao ins Landesinnere. Über der Ostseite thront das Schloss, am Westufer residiert der Bischof.'],
+[0,19,49,'Genesis','Kaiserstadt',[68],'Kaiser Friedrich II. und Papst Gregor prägen die Hauptstadt. Die Garde patrouilliert durch die Gassen.'],
+[0,25,17,'Sankt Josef','Hügelland',[69],'Mehrere Tore führen hinter die hohen Mauern. Vom großen Markt aus sieht man den Kirchturm und das Schloss.'],
+[0,36,77,'Salem','Sümpfe',[70],'Der Bischof regiert mit harter Hand. Die Kirche duldet seine Eigenmächtigkeit, solange Salem die Ketzer verfolgt.'],
+[0,37,29,'Blankenburg','Am Wasserfall',[71],'In den abgeschiedenen Hügeln leben rund 600 Menschen. Ein Wasserfall und kleine, von Blumen gesäumte Plätze prägen den Ort.'],
+[0,84,50,'Kaisersitz','Reich der aufgehenden Sonne',[77,78],'Goldene Türme bewachen die Tore. Hinter ihnen liegen Paläste aus Marmor und Jade, Gärten und Schreine.'],
+[1,39,12,'Hvarfheim','Schmetterlingsinseln',[85,84],'Rund 10.000 Menschen leben in der Hafenstadt. Ihr Wappen zeigt einen Adler auf einem Anker.'],
+[1,68,34,'Silvaren','Elfennorden',[103,102],'Hinter dem großen Wasserfall tagt der Rat der Sieben. Königin Aelwyn entscheidet über Handel, Verteidigung und Diplomatie.'],
+[1,30,85,'Freihafen','Freie Piraten',[119,121],'Die Piraten kennen den Festungshafen westlich der Zwergenreiche vor allem für seine berühmte Taverne.'],
+[2,87,68,'Grafenburg','Vampirinsel · beispielhafte Burg',[153,136],'Die Grafen herrschen von ihren Burgen aus. Dieser Entwurf steht für einen ihrer zahlreichen Herrensitze.'],
+[2,44,17,'Turm des Kaisers','Insel der Nekromanten',[136,144],'Zarek steht an der Spitze eines Reiches aus drei Königen und vier Zombie-Fürsten. Seine Befehle empfängt er in Visionen.'],
+[3,14,57,'Steamheim','Mechaniker',[189,188],'Dampfboote bringen den Fang in den Hafen. In der Akademie des Dampfes entstehen neue Erfindungen.'],
+[3,82,40,'Sparktown','Elektroniker',[198,199],'Hier regiert Ava. Die künstliche Intelligenz ist in der ganzen Stadt präsent.'],
+[0,15,20,'Altenhof','Nordmark',[72],'Zwölf Fachwerkhäuser stehen um eine Kapelle. Die Menschen leben von Schafen und Torf.'],
+[0,32,12,'Burgfeste Arnstein','Festung',[72,71],'Drei Mauerringe schützen die graue Festung.'],
+[0,26,63,'Exodus','Kirchenstadt',[69,70],'Gärten, Klöster und Kirchen liegen entlang der Straßen. Die geistliche Obrigkeit kontrolliert das Leben der Bevölkerung.'],
+[1,74,16,'Kaltwasser','Eis und Schnee',[89,90],'Am Fjord leben dreihundert Menschen. Reisende müssen erklären, warum sie weiter nach Norden wollen.'],
+[1,80,10,'Frosthall','Hoher Norden',[91],'Im ewigen Eis liegt Morganas Wohnsitz.'],
+[1,25,25,'Schädelfeste','Orklande',[92,95],'Morgaths Sitz liegt im Zentrum des Landes der Orks.'],
+[1,42,45,'Blütenhain','Farys',[97,100],'Lysandra bewacht hier die Schlafende Pforte.'],
+[1,57,49,'Thalanor','Elfensüden',[103],'Im Kronendach des Laubwaldes liegt die größte Ansiedlung im Süden des Elfenkontinents.'],
+[1,91,54,'Schlangenthron','Sumpflande',[111,113],'Draxthor herrscht in einer Ruinenstadt der Erbauer. Er sucht jemanden, der ihre Schrift lesen kann.'],
+[1,59,65,'Hammerfeste','Eisenzwerge',[117,115],'Thorgrim Eisenfaust führt die Eisenzwerge. Seine Armeen sind für ihre Disziplin bekannt.'],
+[1,51,78,'Glutschlund','Feuerzwerge',[115],'In den Vulkanen liegen die legendären Schmieden Balrek Glutbarts.'],
+[1,65,58,'Tiefenhall','Steinzwerge',[115],'Orvald Steinhand ist für seine Kunst und seine uneinnehmbaren Festungen bekannt.'],
+[1,62,81,'Schwarzmund','Schattenzwerge',[115],'Nargol der Stille herrscht über ein Reich, dessen Tiefe niemand kennt.'],
+[1,79,79,'Sarrakesh','Assassinen',[123],'Unter dem Haupttempel dieser Stadt im Wüstental liegt die Pforte der Hexen.'],
+[1,22,74,'Drachenhort','Dracheninsel',[126],'Die Burg der Barbaren liegt im Süden der Insel. Im Osten leben die wilden Drachen.'],
+[2,20,40,'Kirchhagen','Hexenjäger',[136,138],'Hauptort der Hexenjäger. Die Grauen sind hier keine Landesherren.'],
+[2,52,75,'Kathedrale','Land der Gargoyle',[167,168],'Hier hat der Älteste seinen Sitz. Die Gargoyle kennen keinen König.'],
+[2,11,70,'Der Zirkel','Hexeninsel',[171,172],'Die Oberste und ihre dreizehn Schwestern bestimmen das Leben auf der Insel.'],
+[2,26,12,'Feuerstadt','Insel der Teufel',[178,184],'Am Schlund liegt die Stadt Satans.'],
+[3,22,65,'Gear City','Mechaniker',[190,191],'Im größten Hafen Ferrums werden Kampfmaschinen gebaut. Auf dem Schwarzmarkt blüht der Handel.'],
+[3,8,53,'Brass Town','Mechaniker',[192,191],'Die Küstenstadt kommt ohne Polizei aus. Ihr Nachtleben prägt das Stadtbild.'],
+[3,30,81,'Ironopolis','Mechaniker',[193,192],'In dieser Stadt am Meer ist selbst das aus Eisen, was besser aus einem anderen Material wäre.'],
+[3,36,74,'Copper City','Mechaniker',[193],'Zwischen grün angelaufenen Kupferdächern verkehren Dampfzüge. Hier handeln selbst die rivalisierenden Fraktionen miteinander.'],
+[3,74,28,'Silicon Springs','Elektroniker',[199,200],'BlueNet regiert die Stadt, in der laufend neue Software und elektronische Geräte entstehen.'],
+[3,92,42,'Cyber City','Elektroniker',[200],'Nach dem Aufstand regiert ein Bürgerrat. In einer stillgelegten Roboterfabrik liegt eine Pforte nach Requiem.'],
+[3,89,58,'Geek Grove','Elektroniker',[201],'Ein Vergnügungssyndikat beherrscht die Stadt. Hier leben auch künstliche Menschen.'],
+[3,84,70,'Binary Bay','Elektroniker',[202,203],'Ein Atomunfall verwüstete die einst blühende Hafenstadt. Heute lauern Mutanten in der Bucht.']]
+
+const regions=[
+[0,66,21,'Samuraigebirge',80,'Geflügelte Monster','Nachts fallen die menschenähnlichen Wesen in kleinen Gruppen über Bergdörfer her. Ihre Sprache klingt für die Menschen wie Krächzen.'],
+[0,62,70,'Waldhügel',77,'Zikaden · Waldvögel','Zwischen Kiefern und Bambus mischt sich das Zirpen der Zikaden mit dem Gesang der Vögel.'],
+[1,32,8,'Schmetterlingsinseln',106,'Eisriese · Wilder Riese · Troll · Monster-Oger · Steingolem · Höhlenungeheuer','Im Westen lauern Eisriesen und Trolle. Feuer hemmt die Heilung der Trolle. Licht erschwert den Höhlenbewohnern die Jagd.'],
+[1,45,11,'Wikingerküste',107,'Monsterfisch','In den Küstengewässern greift der Fisch Schwimmer und kleine Boote an.'],
+[1,83,14,'Eis und Schnee',107,'Morganas Kreaturen','Im hohen Norden nehmen Schneegestalten Form an. Tageslicht lässt sie zerfallen.'],
+[1,20,30,'Orklande',107,'Herr der Ziegen · Greifvogel · Skelett · Riesenwolf','Bergziegen spähen für ihren Herrn. In den Wäldern jagen vier bis sechs Riesenwölfe gemeinsam.'],
+[1,32,22,'Orkstämme',92,'Orks · Nekromanten','In den Orklanden ringen Stammesfürsten und Nekromanten um die Macht.'],
+[1,31,45,'Goblininsel',97,'Goblins','Die Goblins haben keinen Herrscher. Trotzdem hören alle auf die verfressene Alte.'],
+[1,43,38,'Insel der Farys',107,'Lebender Baum · Lebender Fels · Wombulle','Bäume greifen in Reichweite ihrer Äste an. Wombullen leben auch bei den Goblins und verteidigen ihren Freiraum.'],
+[1,44,49,'Blütenwälder',97,'Farys','Elara regiert das Waldvolk. Im Blütenhain wacht Lysandra über die Schlafende Pforte.'],
+[1,63,40,'Wasserfallland',102,'Elfen','Im Norden der Elfen liegen die Wasserfälle, im Süden die großen Laubwälder.'],
+[1,93,46,'Sumpflande',131,'Echsenmensch · Draxthor · Giftschlange · Stechmücken · Riesenspinne','Draxthor herrscht vom Schlangenthron aus. In den Sümpfen bedrohen Gift und Krankheiten die Reisenden.'],
+[1,55,72,'Zwergenberge',131,'Gehörntes Höhlenmonster','In den Gebirgsketten der Zwergenreiche lauert das gehörnte Ungeheuer unter Tage.'],
+[1,66,67,'Vier Reiche',115,'Eisenzwerge · Feuerzwerge · Steinzwerge · Schattenzwerge','Vier Könige herrschen über die Schmieden, Festungen und tiefen Schächte.'],
+[1,50,85,'Nebeltal',132,'Dunkelelf','Im Randgebiet der Zwerge beherrschen Dunkelelfen die Magie des Schattenschritts.'],
+[1,83,73,'Assassineninsel',132,'Wüstenmammut · Skorpion','Die Steppe der Assassinen ist der Lebensraum der Wüstenmammuts. Auch Skorpione sind hier heimisch.'],
+[1,26,65,'Dracheninsel',132,'Wasserdrache · Wilder Drache · Horndrache · Drache mit Reiter','An der Küste leben Wasserdrachen, im Osten wilde Drachen. Im Süden fliegen Barbaren auf ihren Reittieren.'],
+[2,25,45,'Hexenjägerinsel',162,'Wilde Hexe · Hexe in Tiergestalt · Kobold · Ghul · Irrwicht · Riese','Auf der Insel der Grauen streifen wilde Hexen umher. Manche verbergen ihre Gestalt in der eines Tieres.'],
+[2,51,17,'Nekromanteninsel',163,'Zombie · Zombie-Fürst · Nekromant','Die Fürsten lenken die Horden der Toten. Ein gefallener Gegner kann schon bald in ihren Reihen stehen.'],
+[2,81,27,'Werwolfinsel',163,'Werwolf · Gespenstisches Mischwesen · Bär','Selbst die Werwölfe weichen vor den Bären zurück. Das Mischwesen kann den Willen eines Reisenden brechen.'],
+[2,80,74,'Vampirinsel',163,'Graf · Wilder Vampir · Fledermausschwarm','Der Biss eines wilden Vampirs kann sein Opfer verwandeln. Die Frist für eine Heilung endet noch am selben Tag.'],
+[2,74,83,'Burggewölbe',164,'Gewölbeschlange · Kellerspinne · Beulenratte','Unter den Burgen lauern blinde Würgeschlangen und Spinnen in den Kellern.'],
+[2,42,49,'Geisterinsel',164,'Geist · Poltergeist · Dämon · Todesdämon · Besessener Mensch','Auf der Insel ist der Schleier zwischen den Welten besonders dünn. Geister und Dämonen dringen hindurch.'],
+[2,44,83,'Gargoyleland',182,'Gargoyle · Drakoth · Der Älteste · Vorgoth · Killerbaum','Der Älteste wacht in der Kathedrale. Im Freien stellen Killerbäume eine Gefahr für Schlafende dar. Drakoth kann auch andernorts auftreten.'],
+[2,9,65,'Hexeninsel',183,'Schwester des Rates · Die Oberste · Zombieratte · Riesenspinne · Fliegenschwarm','Der Zirkel herrscht über die Insel. Abseits seiner Häuser begegnet man Ratten, Spinnen und Fliegenschwärmen.'],
+[2,18,8,'Teufelsinsel',183,'Skelettkrieger · Teufel · Fürst der Hölle','Auf dieser Insel begegnen Reisende den Truppen der Hölle.'],
+[2,28,16,'Am Schlund',184,'Satan · Höllenhund','Satan residiert in der Feuerstadt. Höllenhunde durchstreifen die Insel.'],
+[3,21,32,'Hinterland',208,'Minotaur','Die Minotauren verteidigen ihr Land, sobald sie es oder sich selbst bedroht sehen.'],
+[3,18,61,'Mechanikerküste',208,'Mechanischer Kampfroboter · Cyber-Skelett-Träger','In Gear City und Brass Town laufen dampfbetriebene Kampfmaschinen. Auf dem Schwarzmarkt werden mechanisch verstärkte Gliedmaßen gehandelt.'],
+[3,48,44,'Wasteland',209,'Zombieratte · Riesenspinne','Durch die Pforte kamen Ratten, die im Rudel Krankheiten verbreiten. Giftige Riesenspinnen stellen Netzfallen.'],
+[3,79,34,'Elektroniker',208,'Elektronischer Kampfroboter','Die Maschinen aus Sparktown und Silicon Springs sind wendig. Ihre Batterie ist die Schwachstelle.'],
+[3,93,60,'Geek Grove',209,'Künstlicher Mensch','Die künstlichen Menschen kämpfen auf Befehl. Was geschieht, wenn ihnen jemand die Wahl lässt?'],
+[3,81,66,'Binary Bay',209,'Mutierte Krake · Monsterfisch · Bucht-Krabbe · Horntiger · Wollraubtier','Kraken verbergen sich im Wasser, Krabben lähmen mit Stromstößen. An Land tarnt sich das Wollraubtier als Schaf.'],
+[3,78,76,'Bucht und Ostküste',210,'Riesenwasserschlange · Flugechse','Die Wasserschlange aus Binary Bay bewegt sich auch an Land schnell. Flugechsen stoßen über der Ostküste auf ihre Beute herab.']]
+
+let pdfPath=''
+const dialogBook=document.getElementById('cityDialog')
+function showEntry(item,i,animal){
+ const [,u,v,title,sub,pg,note]=item
+ const pages=animal?[sub]:pg
+ const d=dialogBook
+ d.classList.remove('large')
+ d.innerHTML='<button class="dismiss" aria-label="Schließen">×</button><div class="folio"><section><small></small><h2></h2><button class="plan" aria-label="Karte vergrößern"></button><small class="credit"></small></section><article><small>Die dunklen Pforten · Druckfassung</small><h3></h3><p class="excerpt"></p><div class="source"></div></article></div>'
+ const q=s=>d.querySelector(s)
+ q('.dismiss').onclick=()=>d.close()
+ q('section small').textContent=labels[w]+' · '+(animal?'Bestiarium':sub)
+ q('h2').textContent=title
+ q('h3').textContent=animal?pg:'Ort und Geschichte'
+ q('.excerpt').textContent=note
+ const plan=q('.plan'),art=!animal&&i>0&&i<13
+ plan.style.background=art?'url(plaene.webp) '+((i-1)%4*100/3)+'% '+Math.floor((i-1)/4)*50+'% / 400% 300%':'url('+names[w]+ext+') '+u+'% '+v+'% / 510% auto'
+ if(!art){
+ const dot=document.createElement('b');dot.textContent=animal?'♞':'♜';dot.style.cssText='position:absolute;color:#fff4b6;text-shadow:0 1px 5px #000;background:#371c18;border:1px solid #ffc669;border-radius:50%;width:30px;line-height:28px;transform:translate(-50%,-50%);left:'+u+'%;top:'+v+'%';plan.append(dot)}
+ q('.credit').textContent=(art?'Illustrierter Planentwurf':'Kartenausschnitt')+' · Lage ungefähr · Zum Vergrößern anklicken'
+ plan.onclick=()=>{d.classList.toggle('large');d.scrollTop=0}
+ function sources(){
+ const el=q('.source');el.replaceChildren()
+ const label=document.createElement('small');label.textContent='Fundstellen im Buch · 224 PDF-Seiten';el.append(label)
+ for(const n of pages){
+ const a=document.createElement(pdfPath?'a':'span')
+ if(pdfPath){a.href=pdfPath+'#page='+n;a.target='_blank';a.rel='noopener'}
+ a.textContent='PDF-Seite '+n+' · Buchseite '+(n-1)+(pdfPath?' ↗':'')
+ el.append(a)
+ }
+ if(!pdfPath){
+ const info=document.createElement('p');info.textContent='Eigene Druckfassung auswählen, um direkt zur Seite zu springen. Die Datei bleibt auf deinem Gerät.'
+ const pick=document.createElement('input');pick.type='file';pick.accept='application/pdf';pick.ariaLabel='Druckfassung auswählen'
+ pick.onchange=()=>{if(pick.files.length){pdfPath=URL.createObjectURL(pick.files[0]);sources()}}
+ el.append(info,pick)
+ }
+ }
+ sources();d.showModal();d.scrollTop=0
+}
+function populate(collection,animal){
+ const list=document.getElementById(animal?'beastList':'cityList')
+ list.replaceChildren()
+ if(!activeLayers.has(animal?1:0))return
+ const items=collection.filter(p=>p[0]===w)
+ const hint=document.createElement('small')
+ hint.textContent=animal?'Kreaturen nach Gebiet':'Städte & Orte'
+ list.append(hint)
+ items.forEach(item=>{
+ const i=collection.indexOf(item),[,u,v,title]=item
+ const b=document.createElement('button'),entry=document.createElement('button')
+ b.className='pin '+(animal?'beast':'city')
+ b.style.cssText='left:'+u+'%;top:'+v+'%;--c:'+(animal?'#ffba92':'#ffdb8d')
+ b.innerHTML='<b>'+(animal?'♞':'♜')+'</b><span>'+title+'</span>'
+ b.title=animal?item[5]:title;b.setAttribute('aria-label',title)
+ entry.textContent=title;entry.title=b.title;entry.onclick=b.onclick=()=>showEntry(item,i,animal)
+ list.append(entry);map.append(b)
+ })
+}
+function cityLayer(){populate(towns,false)}
+function bestiary(){populate(regions,true)}
+
+const ext=".webp",svgs=["data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3NjgwIiBoZWlnaHQ9IjQzMjAiIHZpZXdCb3g9IjAgMCAxMDAwIDU2Mi41Ij4KPGcgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZpbGw9IiNmZmYxY2QiIHN0cm9rZT0iIzIxMWMxNyIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBwYWludC1vcmRlcj0ic3Ryb2tlIGZpbGwiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXdlaWdodD0iYm9sZCIgbGV0dGVyLXNwYWNpbmc9IjEiIGZvbnQtc2l6ZT0iMzAiPgo8dGV4dCB4PSIyMiUiIHk9IjU4JSI+TWl0dGVsYWx0ZXI8L3RleHQ+Cjx0ZXh0IHg9Ijc2JSIgeT0iNDAlIj5TYW11cmFpPC90ZXh0Pgo8L2c+PC9zdmc+","data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3NjgwIiBoZWlnaHQ9IjQzMjAiIHZpZXdCb3g9IjAgMCAxMDAwIDU2Mi41Ij4KPGcgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZpbGw9IiNmZmYxY2QiIHN0cm9rZT0iIzIxMWMxNyIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBwYWludC1vcmRlcj0ic3Ryb2tlIGZpbGwiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXdlaWdodD0iYm9sZCIgbGV0dGVyLXNwYWNpbmc9IjEiIGZvbnQtc2l6ZT0iMjEiPgo8dGV4dCB4PSIzOSUiIHk9IjklIj5WaWtpbmdzPC90ZXh0Pgo8dGV4dCB4PSIyNyUiIHk9IjI0JSI+T3JrbGFuZGU8L3RleHQ+Cjx0ZXh0IHg9Ijc4JSIgeT0iMTMlIj5TY2huZWUgdW5kIEVpczwvdGV4dD4KPHRleHQgeD0iOSUiIHk9IjQ0JSI+U3VtcGY8L3RleHQ+Cjx0ZXh0IHg9IjM3JSIgeT0iNDQlIj5GYXJ5czwvdGV4dD4KPHRleHQgeD0iNjMlIiB5PSIzNiUiPkVsZmVuPC90ZXh0Pgo8dGV4dCB4PSI5MSUiIHk9IjUzJSI+U3VtcGY8L3RleHQ+Cjx0ZXh0IHg9IjIzJSIgeT0iNjYlIj5EcmFjaGVuPC90ZXh0Pgo8dGV4dCB4PSI1NyUiIHk9IjcwJSI+WndlcmdlPC90ZXh0Pgo8dGV4dCB4PSIzMCUiIHk9Ijg5JSI+UGlyYXRlbjwvdGV4dD4KPHRleHQgeD0iNzklIiB5PSI3OSUiPkFzc2Fzc2luPC90ZXh0Pgo8L2c+PC9zdmc+","data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3NjgwIiBoZWlnaHQ9IjQzMjAiIHZpZXdCb3g9IjAgMCAxMDAwIDU2Mi41Ij4KPGcgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZpbGw9IiNmZmYxY2QiIHN0cm9rZT0iIzIxMWMxNyIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBwYWludC1vcmRlcj0ic3Ryb2tlIGZpbGwiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXdlaWdodD0iYm9sZCIgbGV0dGVyLXNwYWNpbmc9IjEiIGZvbnQtc2l6ZT0iMjMiPgo8dGV4dCB4PSIyNCUiIHk9IjEwJSI+VGV1ZmVsPC90ZXh0Pgo8dGV4dCB4PSI0OCUiIHk9IjE3JSI+Wm9tYmllPC90ZXh0Pgo8dGV4dCB4PSI4MiUiIHk9IjI3JSI+V2Vyd8O2bGZlPC90ZXh0Pgo8dGV4dCB4PSIyMSUiIHk9IjQyJSI+SGV4ZW4gSsOkZ2VyPC90ZXh0Pgo8dGV4dCB4PSI0MyUiIHk9IjUwJSI+R2Vpc3RlcjwvdGV4dD4KPHRleHQgeD0iMTElIiB5PSI2OSUiPkhleGVuPC90ZXh0Pgo8dGV4dCB4PSI1MSUiIHk9Ijc5JSI+R2FyZ295bGU8L3RleHQ+Cjx0ZXh0IHg9Ijg0JSIgeT0iNzAlIj5WYW1waXJlPC90ZXh0Pgo8L2c+PC9zdmc+","data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3NjgwIiBoZWlnaHQ9IjQzMjAiIHZpZXdCb3g9IjAgMCAxMDAwIDU2Mi41Ij4KPGcgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZpbGw9IiNmZmYxY2QiIHN0cm9rZT0iIzIxMWMxNyIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBwYWludC1vcmRlcj0ic3Ryb2tlIGZpbGwiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXdlaWdodD0iYm9sZCIgbGV0dGVyLXNwYWNpbmc9IjEiIGZvbnQtc2l6ZT0iMjciPgo8dGV4dCB4PSIxOSUiIHk9IjUwJSI+TWVjaGFuaWtlcjwvdGV4dD4KPHRleHQgeD0iODIlIiB5PSI0OCUiPkVsZWt0cm9uaWtlcjwvdGV4dD4KPC9nPjwvc3ZnPg=="]
+let showNames=true
+try{showNames=localStorage.getItem('pforte-originalnamen')!=='aus'}catch{}
+function lettering(){
+const layer=document.createElement('img')
+layer.id='originalNames'
+layer.alt='Originalbeschriftungen'
+layer.src=svgs[w];layerDownload.download=names[w]+'-Namen.svg'
+layer.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none'
+map.append(layer)
+layerDownload.href=layer.src
+updateNames()
+}
+function updateNames(){
+download.href=names[w]+ext
+document.getElementById('originalNames').hidden=!showNames
+map.classList.toggle('labelsOff',!showNames);namesToggle.classList.toggle('on',showNames)
+namesToggle.setAttribute('aria-pressed',String(showNames))
+noNames.classList.toggle('on',!showNames);noNames.setAttribute('aria-pressed',String(!showNames))
+}
+namesToggle.onclick=()=>setNames(true)
+noNames.onclick=()=>setNames(false)
+function setNames(visible){
+showNames=visible
+updateNames()
+try{localStorage.setItem('pforte-originalnamen',showNames?'an':'aus')}catch{}
+}
+const names=['Aevi','Varietat','Horror','Steampunk'], labels=['Aevi','Varietät','Requiem','Ferrum'], cats=['Städte','Kreaturen','Personen','Pflanzen','Natur'],icons=['♜','♞','♟','⚘','△'],colors=['#ffd580','#ff9381','#cca8ff','#99e39c','#8edfff']
+let data=[[],[],[],[]]
+const key='pforte-atlas-v1'
+try{data=JSON.parse(localStorage.getItem(key))||data}catch{}
+const activeLayers=new Set([0])
+let w=1,z=1,x=0,y=0,adding=false,current,drag
+function buttons(el,list,active,fn){el.replaceChildren();list.forEach((s,i)=>{let b=document.createElement('button');b.textContent=s;b.classList.toggle('on',active===i);b.onclick=()=>fn(i);el.append(b)})}
+function render(){
+buttons(worlds,labels,w,i=>{w=i;adding=false;home();render()})
+const allOn=activeLayers.size===cats.length
+buttons(filters,[allOn?'Alle ausblenden':'Alle einblenden',...cats.map((s,i)=>icons[i]+' '+s)],-1,i=>{
+ if(i===0){activeLayers.clear();if(!allOn)cats.forEach((_,k)=>activeLayers.add(k))}
+ else if(activeLayers.has(i-1))activeLayers.delete(i-1)
+ else activeLayers.add(i-1)
+ render()
+ filters.children[i].focus({preventScroll:true})
+})
+Array.from(filters.children).forEach((b,i)=>{
+ const on=i===0?allOn:activeLayers.has(i-1)
+ b.classList.toggle('on',on)
+ b.setAttribute('aria-pressed',String(on))
+ if(i)b.textContent=(on?'✓ ':'○ ')+b.textContent
+})
+map.style.backgroundImage='url('+names[w]+ext+')'
+download.href=names[w]+ext
+map.replaceChildren();lettering()
+for(let p of data[w]){if(p.sample)continue;if(!activeLayers.has(p.c))continue
+let b=document.createElement('button');b.className='pin';b.style.cssText='left:'+p.x+'%;top:'+p.y+'%;--c:'+colors[p.c];b.innerHTML='<b>'+icons[p.c]+'</b><span></span>';b.lastChild.textContent=p.name;b.title=p.name;b.onclick=()=>openPoint(p);map.append(b)}
+cityLayer();bestiary()
+const empty=[...activeLayers].filter(i=>i>1&&!data[w].some(p=>p.c===i&&!p.sample))
+layerInfo.textContent=!activeLayers.size?'Alle Kategorien ausgeblendet':empty.length?'Keine Einträge auf dieser Welt für '+empty.map(i=>cats[i]).join(', ')+'. Über „Eigene Markierung“ kannst du Einträge ergänzen.':''
+atlasStatus.textContent=adding?'Position auf der Karte anklicken':map.querySelectorAll(".pin").length+' Einträge · Ziehen zum Verschieben'
+add.textContent=adding?'Abbrechen':'＋ Eigene Markierung';view.style.cursor=adding?'crosshair':'grab'}
+function transform(){let a=map.offsetWidth*(z-1),b=map.offsetHeight*(z-1);x=Math.max(-a,Math.min(0,x));y=Math.max(-b,Math.min(0,y));map.style.transform='translate('+x+'px,'+y+'px) scale('+z+')';map.style.setProperty('--s',1/z);reset.textContent=Math.round(z*100)+' %'}
+function home(){z=1;transform()}
+function zoom(k,u=map.offsetWidth/2,v=map.offsetHeight/2){let t=Math.min(9,Math.max(1,z*k));x=u-(u-x)*t/z;y=v-(v-y)*t/z;z=t;transform()}
+plus.onclick=()=>zoom(1.4);minus.onclick=()=>zoom(1/1.4);reset.onclick=home;window.onresize=transform
+view.onwheel=e=>{e.preventDefault();let r=view.getBoundingClientRect();zoom(e.deltaY<0?1.2:1/1.2,e.clientX-r.left,e.clientY-r.top-map.offsetTop)}
+view.onpointerdown=e=>{if(e.target.closest('button'))return;view.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,x,y]}
+view.onpointermove=e=>{if(!drag)return;x=drag[2]+e.clientX-drag[0];y=drag[3]+e.clientY-drag[1];transform()}
+view.onpointercancel=()=>drag=null
+view.onpointerup=e=>{if(!drag)return;let d=Math.hypot(e.clientX-drag[0],e.clientY-drag[1]);drag=null;if(adding&&d<5){let r=map.getBoundingClientRect(),v=(e.clientY-r.top)*100/r.height;if(v>=0&&v<=100)openPoint({x:(e.clientX-r.left)*100/r.width,y:v,c:Array.from(activeLayers).at(-1)??0,name:'',note:''})}}
+cats.forEach(s=>typeField.add(new Option(s)))
+add.onclick=()=>{adding=!adding;render()}
+function openPoint(p){current=p;heading.textContent=labels[w]+(p.sample?' · Beispiel':'');titleField.value=p.name;typeField.selectedIndex=p.c;notes.value=p.note;removeEntry.hidden=!data[w].includes(p);box.showModal()}
+cancel.onclick=()=>box.close()
+function save(){try{localStorage.setItem(key,JSON.stringify(data))}catch{alert('Speicherung nur für diese Sitzung möglich.')}box.close();adding=false;render()}
+edit.onsubmit=e=>{e.preventDefault();Object.assign(current,{name:titleField.value,c:typeField.selectedIndex,note:notes.value,sample:false});if(!data[w].includes(current))data[w].push(current);activeLayers.add(current.c);save()}
+removeEntry.onclick=()=>{if(confirm('Eintrag löschen?')){data[w].splice(data[w].indexOf(current),1);save()}}
+home();render()
+</script></html>
+
+
+
+
+
+
+
