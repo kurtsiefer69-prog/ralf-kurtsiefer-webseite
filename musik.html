@@ -32,6 +32,13 @@ body { font-family: Georgia, 'Times New Roman', serif; }
 .modern:hover,.modern:focus-visible { background:rgba(74,35,104,.92); }
 .fantasy { background:linear-gradient(135deg,rgba(30,40,29,.88),rgba(76,50,28,.86)); border-color:#dfbd81; color:#fff0ce; }
 .fantasy:hover,.fantasy:focus-visible { background:rgba(94,72,42,.93); }
+/* Dritter Musikbereich: Patreon */
+.actions { gap:3%; padding:0 6%; align-items:stretch; }
+.actions .nav-button { width:30%; min-width:0; }
+.patreon { background:linear-gradient(135deg,rgba(52,29,25,.92),rgba(83,48,30,.88)); border-color:#e3b585; color:#fff0d6; }
+.patreon:hover,.patreon:focus-visible { background:rgba(100,58,35,.95); }
+.patreon .name { font-size:clamp(17px,1.65vw,32px); }
+
 @media(max-width:800px){
  .page { min-height:100vh; }
  .scene { width:100vw; min-height:520px; height:100svh; aspect-ratio:auto; background-position:center; }
@@ -41,6 +48,10 @@ body { font-family: Georgia, 'Times New Roman', serif; }
  .nav-button { width:50%; min-height:90px; padding:11px 8px; }
  .nav-button .name { font-size:clamp(17px,4.5vw,26px); }
  .nav-button .subtitle { font-size:clamp(9px,2.4vw,13px); letter-spacing:.02em; }
+ .actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; padding:0 4%; }
+ .actions .nav-button { width:100%; min-width:0; max-width:none; }
+ .actions .patreon { grid-column:1 / -1; width:100%; min-height:68px; }
+ .patreon .name { font-size:clamp(17px,4.5vw,26px); }
 }
 
 /* Musikplattformen: gemeinsame Fußzeile auf allen Musikseiten */
@@ -60,6 +71,7 @@ body { font-family: Georgia, 'Times New Roman', serif; }
   <nav class="actions" aria-label="Musikrichtungen auswählen">
     <a class="nav-button modern" href="modern.html"><span class="name">Modern</span><span class="subtitle">POP · SOUL · RAP</span></a>
     <a class="nav-button fantasy" href="fantasy.html"><span class="name">Fantasy</span><span class="subtitle">ORCHESTER · FILMMUSIK</span></a>
+    <a class="nav-button patreon" href="https://orkpack-my.sharepoint.com/:u:/r/personal/orkpack_orkpack_onmicrosoft_com/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Forkpack%5Forkpack%5Fonmicrosoft%5Fcom%2FDocuments%2FRalf%20Kurtsiefer%20%E2%80%93%20Downloads%2FRalf%2DKurtsiefer%2DMusik%2DPatreon%2Ehtml&amp;parent=%2Fpersonal%2Forkpack%5Forkpack%5Fonmicrosoft%5Fcom%2FDocuments%2FRalf%20Kurtsiefer%20%E2%80%93%20Downloads&amp;share=cQrhdYjAwl50SaDvR6LsPBG6EgUD0dfp3b9e7%2DJ7GXnxXRD8SQ" target="_blank" rel="noopener noreferrer"><span class="name">Musik auf Patreon</span><span class="subtitle">MUSIK ENTDECKEN</span></a>
   </nav>
 </section>
 </main>
